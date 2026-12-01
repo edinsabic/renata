@@ -617,6 +617,55 @@ shading; Moderate: adds roof, floors, ceilings, interior walls and
 doors; Deep: adds HVAC, renewable energy, structure, sewage and the
 rest). Edit the `depth` fields in `subjects.js` to change it.
 
+## Predefined approaches and features
+
+An **approach** says how a subject is affected, so the Approach menu
+offers only NovaDM's six **approach types** (add, remove, refurbish,
+modify, repair, replace), in `aspects.js`.
+
+`aspects.js` also holds a catalogue of **features** taken from
+`examples/full-tree.json`: per subject (keyed by the Subject node's
+value, e.g. `windows`), the labels of its 72 features, grouped by the
+full tree's Approach nodes. Only the labels are taken over, not the
+options, and the full tree's 91 placeholder features (`= none`) are
+left out. The full tree's own Approach nodes are not offered as
+approaches: most of them (104 of 142) name a part of the building
+(rain gutter, rafters, a structural column, a piece of furniture) or a
+specific measure (insulation from outside, air tightening) rather than
+one of the six types. They only name the groups of features. Names are
+the labels made readable: the subject's or group's prefix is dropped and
+`_` becomes a space (`flat_roof_rain_gutter` → "Rain gutter",
+`…_material` → "Material"). A few NovaDM-list subjects use the full
+tree's subjects under another name (`ALIASES`: `roof` → Flat roof and
+Slope roof; the HVAC and renewable energy subjects → `HVAC_systems` and
+`renewable_energy_sources_RES`). Danish Energy Agency subjects aren't
+in the catalogue, except `exterior_doors`, whose value matches. The
+file format is unchanged: a picked approach or feature is a plain label.
+
+In the editor panel, an Approach or Feature node gets a menu like the
+Subject menu (the same `subject-menu` element and styles), with a line
+at its top saying what it offers. The menus look up the nearest Subject
+(and, for a Feature, Approach) node above the selected node, so they
+follow the tree:
+
+- **Approach** – the six types. A type gets the label
+  `<subject>_<type>` (`windows_replace`), or just the type (`replace`)
+  with no Subject node above, so approaches of different subjects keep
+  separate numbers in the Calculations tab. Any other label shows as
+  "Custom approach".
+- **Feature** – the subject's features grouped as in the full tree
+  (group › feature, e.g. Rain gutter › Material). Under an Approach node
+  whose label is one of the full tree's (e.g. after importing
+  `full-tree.json`), only that group's features. Any other label shows
+  as "Custom feature".
+- Picking an approach or feature sets only the node's label: its value
+  and options are left as they are, never filled in. Unlike a Subject
+  node, an Approach or Feature node always shows the Label and Value
+  fields, so the user types the options. "+ Custom approach" and
+  "+ Custom feature" put the cursor in Label.
+- Picking an approach or feature moves no numbers, like picking a
+  subject (see "Numbers follow a rename").
+
 ## Calculations tab
 
 The Calculations tab turns the action tree into numbers: a number per

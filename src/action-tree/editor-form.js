@@ -3,11 +3,12 @@ window.NovaDM = window.NovaDM || {};
 /**
  * Editor panel: the form for the selected node (kind, class, label, value,
  * option constraints, add child or parent, delete). A Subject node is picked from the
- * predefined subjects (subjects.js) in a cascading menu, or typed in as a
- * custom subject. Renaming a label or an option moves its numbers in the
+ * predefined subjects (subjects.js), an Approach node from the six approach types, and a
+ * Feature node from the predefined features that suit the nodes above it (aspects.js), in a
+ * menu, or typed in as a custom one. Renaming a label or an option moves its numbers in the
  * Calculations tab along with it.
  */
-NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subjects) {
+NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subjects, Aspects) {
 	'use strict';
 
 	var MENU_GAP = 4;
@@ -19,7 +20,7 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 	var formHost = document.getElementById('editor-form-host');
 	var subjectMenu = document.getElementById('subject-menu');
 
-	var customSubjectId = null;
+	var customNodeId = null;
 	var rename = null;
 	var mouseIsDown = false;
 	var pendingEdit = null;
@@ -36,15 +37,47 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 
 	function isSubject(node) { return node.nodeClass === 'Subject'; }
 
+	function isApproach(node) { return node.nodeClass === 'Approach'; }
+
+	function isFeature(node) { return node.nodeClass === 'Feature'; }
+
+	function hasText(node) { return node.label !== '' || node.value.length > 0; }
+
 	function isCustomSubject(node) {
-		if (customSubjectId === node.id) return true;
-		return !Subjects.find(node.label, node.value) && (node.label !== '' || node.value.length > 0);
+		if (customNodeId === node.id) return true;
+		return !Subjects.find(node.label, node.value) && hasText(node);
+	}
+
+	function nearestAbove(node, nodeClass) {
+		var parent = Model.findParent(Model.root, node.id);
+		while (parent && parent !== Model.root) {
+			if (parent.nodeClass === nodeClass) return parent;
+			parent = Model.findParent(Model.root, parent.id);
+		}
+		return null;
+	}
+
+	function subjectValueAbove(node) {
+		var subject = nearestAbove(node, 'Subject');
+		return subject && subject.value.length === 1 ? subject.value[0] : null;
 	}
 
 	function subjectPickerText(node) {
 		var match = Subjects.find(node.label, node.value);
 		if (match) return match.category.name + ' › ' + match.subject.name;
 		return isCustomSubject(node) ? 'Custom subject' : 'Choose a subject';
+	}
+
+	function approachPickerText(node) {
+		var type = customNodeId === node.id ? null : Aspects.findApproachType(node.label, subjectValueAbove(node));
+		if (type) return type.name;
+		return customNodeId === node.id || hasText(node) ? 'Custom approach' : 'Choose an approach';
+	}
+
+	function featurePickerText(node) {
+		var found = Aspects.findFeature(node.label);
+		if (found) return found.approach.name + ' › ' + found.feature.name;
+		return customNodeId === node.id || hasText(node) ? 'Custom feature' : 'Choose a feature';
 	}
 
 	function otherListNoteHtml(node) {
@@ -54,16 +87,29 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			' not the subject list in use.</div>';
 	}
 
-	function subjectFieldHtml(node) {
+	function pickerFieldHtml(id, name, text, noteHtml) {
 		return '<div class="field">' +
-			'<label>Subject</label>' +
-			'<button id="f-subject" class="subject-picker" type="button" aria-haspopup="menu"' +
+			'<label for="' + id + '">' + name + '</label>' +
+			'<button id="' + id + '" class="subject-picker" type="button" aria-haspopup="menu"' +
 				' aria-expanded="false">' +
-				'<span class="subject-picker-text">' + escapeHtml(subjectPickerText(node)) + '</span>' +
+				'<span class="subject-picker-text">' + escapeHtml(text) + '</span>' +
 				'<span class="subject-picker-caret" aria-hidden="true">▾</span>' +
 			'</button>' +
-			otherListNoteHtml(node) +
+			noteHtml +
 			'</div>';
+	}
+
+	function pickerHtml(node) {
+		if (isSubject(node)) {
+			return pickerFieldHtml('f-subject', 'Subject', subjectPickerText(node), otherListNoteHtml(node));
+		}
+		if (isApproach(node)) return pickerFieldHtml('f-approach', 'Approach', approachPickerText(node), '');
+		if (isFeature(node)) return pickerFieldHtml('f-feature', 'Feature', featurePickerText(node), '');
+		return '';
+	}
+
+	function showsTextFields(node) {
+		return !isSubject(node) || isCustomSubject(node);
 	}
 
 	function textFieldsHtml(node) {
@@ -88,7 +134,6 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			return '<option value="' + c + '"' + (node.nodeClass === c ? ' selected' : '') + '>' +
 				(c || '(none)') + '</option>';
 		}).join('');
-		var showTextFields = !isSubject(node) || isCustomSubject(node);
 
 		return '<div class="editor-form">' +
 			'<div class="field-row">' +
@@ -103,8 +148,8 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 					'</select>' +
 				'</div>' +
 			'</div>' +
-			(isSubject(node) ? subjectFieldHtml(node) : '') +
-			(showTextFields ? textFieldsHtml(node) : '') +
+			pickerHtml(node) +
+			(showsTextFields(node) ? textFieldsHtml(node) : '') +
 			'<div class="field" id="f-value-chips-field">' +
 				'<label>Option constraints</label>' +
 				'<div class="value-chip-row" id="f-value-chips"></div>' +
@@ -138,7 +183,7 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 	}
 
 	function renderEditorForm() {
-		closeSubjectMenu();
+		closeMenu();
 		var node = selectedNode();
 		if (!node) {
 			formHost.innerHTML = '<div class="editor-empty">' +
@@ -161,10 +206,11 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			Render.renderTree();
 			renderEditorForm();
 		});
-		if (document.getElementById('f-subject')) {
-			on('f-subject', 'click', function (e) {
-				if (subjectMenu.hidden) openSubjectMenu(e.currentTarget, node);
-				else closeSubjectMenu();
+		var picker = formHost.querySelector('.subject-picker');
+		if (picker) {
+			picker.addEventListener('click', function () {
+				if (subjectMenu.hidden) openMenu(picker, menuHtml(node));
+				else closeMenu();
 			});
 		}
 		if (document.getElementById('f-label')) {
@@ -341,35 +387,103 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			'</div>';
 	}
 
-	function subjectMenuHtml(node) {
-		var match = Subjects.find(node.label, node.value);
-		var categoriesHtml = Subjects.categories().map(function (category) {
-			var isCurrent = match && match.category === category;
-			var items = category.subjects.map(function (subject) {
-				var isChosen = isCurrent && match.subject === subject;
-				return '<li><button type="button" class="subject-menu-item' + (isChosen ? ' active' : '') + '"' +
-					' role="menuitem" data-subject="' + escapeHtml(Subjects.subjectId(category, subject)) + '">' +
-					escapeHtml(subject.name) + '</button></li>';
-			}).join('');
-			return '<li class="subject-menu-category">' +
-				'<button type="button" class="subject-menu-item' + (isCurrent ? ' active' : '') + '"' +
-				' role="menuitem" aria-haspopup="menu" data-category="' + escapeHtml(category.key) + '">' +
-				'<span>' + escapeHtml(category.name) + '</span><span aria-hidden="true">›</span></button>' +
-				'<ul class="subject-menu-list subject-submenu" role="menu">' + items + '</ul>' +
-				'</li>';
-		}).join('');
-		return '<div class="subject-menu-lists">' + subjectListToggleHtml() + '</div>' +
-			'<ul class="subject-menu-list">' + categoriesHtml +
-			'<li class="popover-divider" role="separator"></li>' +
-			'<li><button type="button" class="subject-menu-item" role="menuitem" data-custom-subject="true">' +
-			'+ Custom subject</button></li>' +
+	function menuItemHtml(attribute, value, name, isActive) {
+		return '<li><button type="button" class="subject-menu-item' + (isActive ? ' active' : '') + '"' +
+			' role="menuitem" ' + attribute + '="' + escapeHtml(value) + '">' + escapeHtml(name) + '</button></li>';
+	}
+
+	function menuCategoryHtml(key, name, itemsHtml, isCurrent) {
+		return '<li class="subject-menu-category">' +
+			'<button type="button" class="subject-menu-item' + (isCurrent ? ' active' : '') + '"' +
+			' role="menuitem" aria-haspopup="menu" data-category="' + escapeHtml(key) + '">' +
+			'<span>' + escapeHtml(name) + '</span><span aria-hidden="true">›</span></button>' +
+			'<ul class="subject-menu-list subject-submenu" role="menu">' + itemsHtml + '</ul>' +
+			'</li>';
+	}
+
+	function menuNoteHtml(text) {
+		return '<div class="subject-menu-lists"><span class="note">' + escapeHtml(text) + '</span></div>';
+	}
+
+	function menuListHtml(headHtml, itemsHtml, customText) {
+		return headHtml +
+			'<ul class="subject-menu-list">' + itemsHtml +
+			(itemsHtml ? '<li class="popover-divider" role="separator"></li>' : '') +
+			'<li><button type="button" class="subject-menu-item" role="menuitem" data-custom="true">' +
+			escapeHtml(customText) + '</button></li>' +
 			'</ul>';
 	}
 
+	function subjectNames(entries) {
+		return entries.map(function (subject) { return subject.name; }).join(' and ');
+	}
+
+	function subjectMenuHtml(node) {
+		var match = Subjects.find(node.label, node.value);
+		var categoriesHtml = Subjects.categories().map(function (category) {
+			var isCurrent = !!match && match.category === category;
+			var items = category.subjects.map(function (subject) {
+				var id = Subjects.subjectId(category, subject);
+				return menuItemHtml('data-subject', id, subject.name, isCurrent && match.subject === subject);
+			}).join('');
+			return menuCategoryHtml(category.key, category.name, items, isCurrent);
+		}).join('');
+		return menuListHtml('<div class="subject-menu-lists">' + subjectListToggleHtml() + '</div>', categoriesHtml,
+			'+ Custom subject');
+	}
+
+	function approachMenuHtml(node) {
+		var subjectValue = subjectValueAbove(node);
+		var type = Aspects.findApproachType(node.label, subjectValue);
+		var items = Aspects.APPROACH_TYPES.map(function (t) {
+			return menuItemHtml('data-approach-type', t.key, t.name, type === t);
+		}).join('');
+		var note = subjectValue
+			? 'How ' + subjectValue + ' is affected (label: ' + Aspects.typeLabel(subjectValue, '…') + ')'
+			: 'How the subject is affected';
+		return menuListHtml(menuNoteHtml(note), items, '+ Custom approach');
+	}
+
+	function featureItemsHtml(features, node) {
+		return features.map(function (f) {
+			return menuItemHtml('data-feature', f.label, f.name, f.label === node.label);
+		}).join('');
+	}
+
+	function featureMenuHtml(node) {
+		var approach = nearestAbove(node, 'Approach');
+		var found = approach ? Aspects.findApproach(approach.label) : null;
+		if (found) {
+			var features = featureItemsHtml(found.approach.features, node);
+			return menuListHtml(menuNoteHtml((features ? 'Features of ' : 'No predefined features for ') +
+				found.approach.name), features, '+ Custom feature');
+		}
+		var entries = Aspects.subjectsFor(subjectValueAbove(node));
+		var items = '';
+		entries.forEach(function (subject) {
+			subject.approaches.forEach(function (a) {
+				if (a.features.length === 0) return;
+				var isCurrent = a.features.some(function (f) { return f.label === node.label; });
+				var name = entries.length > 1 ? subject.name + ': ' + a.name : a.name;
+				items += menuCategoryHtml('features-' + a.label, name, featureItemsHtml(a.features, node), isCurrent);
+			});
+		});
+		var note = items ? 'Features for ' + subjectNames(entries) + ', from the full NovaDM tree'
+			: 'No predefined features here';
+		return menuListHtml(menuNoteHtml(note), items, '+ Custom feature');
+	}
+
+	function menuHtml(node) {
+		if (isSubject(node)) return subjectMenuHtml(node);
+		return isApproach(node) ? approachMenuHtml(node) : featureMenuHtml(node);
+	}
+
 	/** Opens the menu below the button, or above it when there is more room there; it scrolls if neither fits. */
-	function openSubjectMenu(button, node) {
+	function openMenu(button, html) {
 		var rect = button.getBoundingClientRect();
-		subjectMenu.innerHTML = subjectMenuHtml(node);
+		var label = formHost.querySelector('label[for="' + button.id + '"]');
+		subjectMenu.innerHTML = html;
+		subjectMenu.setAttribute('aria-label', label ? label.textContent : '');
 		subjectMenu.style.left = rect.left + 'px';
 		subjectMenu.style.top = '0px';
 		subjectMenu.style.maxHeight = '';
@@ -400,12 +514,13 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		submenu.style.top = Math.max(SCREEN_MARGIN, top) + 'px';
 	}
 
-	function closeSubjectMenu() {
+	function closeMenu() {
 		if (subjectMenu.hidden) return;
 		subjectMenu.hidden = true;
 		subjectMenu.innerHTML = '';
-		var button = document.getElementById('f-subject');
-		if (button) button.setAttribute('aria-expanded', 'false');
+		formHost.querySelectorAll('.subject-picker').forEach(function (button) {
+			button.setAttribute('aria-expanded', 'false');
+		});
 	}
 
 	function openCategory(item) {
@@ -425,9 +540,23 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 				node.value = [subject.key];
 			});
 		});
-		customSubjectId = null;
+		customNodeId = null;
 		Render.renderTree();
 		renderEditorForm();
+	}
+
+	function chooseLabel(label) {
+		var node = selectedNode();
+		if (!node) return;
+		node.label = label;
+		customNodeId = null;
+		Render.renderTree();
+		renderEditorForm();
+	}
+
+	function chooseApproachType(typeKey) {
+		var node = selectedNode();
+		if (node) chooseLabel(Aspects.typeLabel(subjectValueAbove(node), typeKey));
 	}
 
 	function switchSubjectList(key) {
@@ -440,17 +569,17 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		if (!node || !picker) return;
 		var reopen = function () {
 			if (!document.body.contains(picker) || selectedNode() !== node) return;
-			openSubjectMenu(picker, node);
+			openMenu(picker, subjectMenuHtml(node));
 			subjectMenu.querySelector('[data-subject-list="' + key + '"]').focus();
 		};
 		if (formHost.scrollTop === scrollTop) reopen();
 		else formHost.addEventListener('scroll', reopen, { once: true });
 	}
 
-	function chooseCustomSubject() {
+	function chooseCustom() {
 		var node = selectedNode();
 		if (!node) return;
-		customSubjectId = node.id;
+		customNodeId = node.id;
 		renderEditorForm();
 		document.getElementById('f-label').focus();
 	}
@@ -475,26 +604,28 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		if (!btn) return;
 		if (btn.hasAttribute('data-subject-list')) switchSubjectList(btn.getAttribute('data-subject-list'));
 		else if (btn.hasAttribute('data-subject')) chooseSubject(btn.getAttribute('data-subject'));
-		else if (btn.hasAttribute('data-custom-subject')) chooseCustomSubject();
+		else if (btn.hasAttribute('data-approach-type')) chooseApproachType(btn.getAttribute('data-approach-type'));
+		else if (btn.hasAttribute('data-feature')) chooseLabel(btn.getAttribute('data-feature'));
+		else if (btn.hasAttribute('data-custom')) chooseCustom();
 		else if (btn.hasAttribute('data-category')) openCategory(btn.parentNode);
 	});
 
 	document.addEventListener('click', function (e) {
-		if (!e.target.closest('#subject-menu, #f-subject')) closeSubjectMenu();
+		if (!e.target.closest('#subject-menu, .subject-picker')) closeMenu();
 	}, true);
 
 	document.addEventListener('keydown', function (e) {
-		if (e.key === 'Escape') closeSubjectMenu();
+		if (e.key === 'Escape') closeMenu();
 	});
 
-	window.addEventListener('resize', closeSubjectMenu);
+	window.addEventListener('resize', closeMenu);
 
 	document.addEventListener('pointerdown', flushEdit, true);
 	document.addEventListener('mousedown', function () { mouseIsDown = true; }, true);
 	document.addEventListener('mouseup', function () { mouseIsDown = false; }, true);
 
 	document.addEventListener('scroll', function (e) {
-		if (!subjectMenu.contains(e.target)) closeSubjectMenu();
+		if (!subjectMenu.contains(e.target)) closeMenu();
 	}, true);
 
 	return {
@@ -503,4 +634,5 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		addChildTo: addChildTo,
 		deleteNode: deleteNode
 	};
-})(NovaDM.Model, NovaDM.History, NovaDM.Render, NovaDM.Calculations, NovaDM.Util, NovaDM.Subjects);
+})(NovaDM.Model, NovaDM.History, NovaDM.Render, NovaDM.Calculations, NovaDM.Util, NovaDM.Subjects,
+	NovaDM.Aspects);

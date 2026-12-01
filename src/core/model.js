@@ -463,6 +463,7 @@ NovaDM.Model = (function (Util) {
 		isRootNode: isRootNode,
 		hasOptions: hasOptions,
 		findNode: findNode,
+		findParent: findParent,
 		eachNode: eachNode,
 		isDescendant: isDescendant,
 		removeNode: removeNode,
