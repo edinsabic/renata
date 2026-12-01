@@ -1670,23 +1670,39 @@ main {
 /* ---------- Tree: badges, labels and chips ---------- */
 
 .node-badge {
-	display: flex;
+	--sign-length: 10px;
+	position: relative;
+	display: inline-block;
 	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
 	width: 22px;
 	height: 22px;
 	border: 2px solid currentColor;
 	border-radius: 50%;
 	background-color: var(--color-surface);
-	font-size: 13px;
-	font-weight: 700;
+}
+
+.node-badge::before,
+.node-badge.is-and::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--sign-length);
+	height: 2px;
+	border-radius: 1px;
+	background-color: currentColor;
+	content: '';
+	transform: translate(-50%, -50%);
+}
+
+.node-badge.is-and::after {
+	width: 2px;
+	height: var(--sign-length);
 }
 
 .tree-row .node-badge {
+	--sign-length: 8px;
 	width: 18px;
 	height: 18px;
-	font-size: 11px;
 }
 
 .node-badge.subject,

@@ -39,8 +39,9 @@ NovaDM.Render = (function (Model, Util) {
 	function colorClassFor(node) { return COLOR_CLASSES[node.nodeClass] || 'neutral'; }
 
 	function badgeHtml(node) {
-		var symbol = node.kind === 'AND' ? '+' : '−';
-		return '<span class="node-badge ' + colorClassFor(node) + '">' + symbol + '</span>';
+		var kindClass = node.kind === 'AND' ? 'is-and' : 'is-xor';
+		return '<span class="node-badge ' + colorClassFor(node) + ' ' + kindClass + '" role="img"' +
+			' aria-label="' + node.kind + '"></span>';
 	}
 
 	function kindLabelHtml(node) {
