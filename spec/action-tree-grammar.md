@@ -190,7 +190,15 @@ Calculations data through `NovaDM.CalculationsTab`, referenced lazily
   version with the contents of an older one, on top of the current one;
   both load its tree, profiles and numbers (the Calculations tab keeps
   its sample's size and seed and draws it again). Both ask first if there
-  are unsaved changes.
+  are unsaved changes. Selecting a version in the graph doesn't change
+  what the editor shows, so while another version than the current one
+  is selected, Open is the primary (blue) button, a note above the
+  buttons says "The editor still shows <current>. Click Open to switch
+  to this version.", and Open pulses twice (a fading blue ring) each
+  time another version is selected; redraws of the same selection don't
+  pulse again, and the pulse is left out when the system asks for
+  reduced motion. Blue, not green, because blue is the one colour for
+  things to click (see "Colours" in `CLAUDE.md`).
 - **Delete** removes a version other than the current one. Each version
   based on it is linked to the versions it was based on instead (keeping
   its comment and the order of its parents), so the remaining versions
@@ -561,6 +569,10 @@ below about 1,920); at 1,097 the toolbar and the bottom bar wrap onto a
 second line and the page scrolls a little. A short window shows fewer tree rows (about 9
 at 1,280 × 600); the page doesn't tighten for it, and users zoom with
 Ctrl +/– to fit more. Check a layout change at these sizes.
+
+The tree toolbar (zoom, undo/redo, the file buttons, Generate tree) is
+set off from the tree by a thin line, like the source line at the
+bottom of the panel, in both tabs.
 
 ## Predefined subjects and Generate tree
 

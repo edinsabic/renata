@@ -799,6 +799,7 @@ main {
 .viewport-tree > .viewport-toolbar {
 	column-gap: 14px;
 	row-gap: 6px;
+	border-bottom: 1px solid var(--color-border-soft);
 }
 
 .toolbar-group {
@@ -1061,6 +1062,27 @@ main {
 	min-height: 0;
 	padding-top: 8px;
 	overflow-y: auto;
+}
+
+.vg-open-note {
+	margin: 0;
+	color: var(--color-ink);
+}
+
+.vg-open-pulse { animation: vg-open-pulse 0.9s ease-out 2; }
+
+@keyframes vg-open-pulse {
+	0% {
+		box-shadow: 0 0 0 0 var(--color-accent);
+	}
+
+	100% {
+		box-shadow: 0 0 0 8px transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vg-open-pulse { animation: none; }
 }
 
 .vg-tag {
