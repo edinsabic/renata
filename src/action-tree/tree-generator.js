@@ -2,7 +2,8 @@ window.NovaDM = window.NovaDM || {};
 
 /**
  * The Generate tree panel: a checklist of the predefined subjects of the subject list in use, filtered by
- * renovation depth, that replaces the tree with one Subject node per checked subject.
+ * renovation depth, and of the custom subjects under Other, that replaces the tree with one Subject node per
+ * checked subject.
  */
 (function (Model, History, Render, EditorForm, Subjects, Util) {
 	'use strict';
@@ -18,9 +19,18 @@ window.NovaDM = window.NovaDM || {};
 	var generateBtn = document.getElementById('generator-generate-btn');
 	var viewportTree = panel.parentNode;
 
-	var depth = Subjects.DEPTHS[Subjects.DEPTHS.length - 1].key;
+	var depth = deepestDepth();
 	var checked = {};
 	var checkedList = Subjects.getActiveList();
+	var checkedCustom = {};
+	var addedCustoms = [];
+	var otherOpen = false;
+	var otherNote = '';
+
+	function deepestDepth() {
+		var depths = Subjects.depths();
+		return depths[depths.length - 1].key;
+	}
 
 	function eachSubject(visit) {
 		Subjects.categories().forEach(function (category) {
@@ -38,13 +48,78 @@ window.NovaDM = window.NovaDM || {};
 		return ids;
 	}
 
+	/* ---------- Custom subjects ---------- */
+
+	function documentCustoms() {
+		var trees = [Model.treeSpecs()].concat(History.getState().snapshots.map(function (s) { return s.tree; }));
+		return Subjects.customSubjects(trees);
+	}
+
+	function customs() {
+		var list = documentCustoms();
+		var ids = list.map(function (s) { return s.id; });
+		addedCustoms.forEach(function (s) {
+			if (ids.indexOf(s.id) === -1) list.push({ id: s.id, label: s.label, value: s.value, isAdded: true });
+		});
+		return list;
+	}
+
+	function selectedCustoms() {
+		return customs().filter(function (s) { return checkedCustom[s.id]; });
+	}
+
+	function customName(subject) {
+		var values = subject.value.join('; ');
+		if (subject.label && values) return subject.label + ' › ' + values;
+		return subject.label || values;
+	}
+
+	function addCustom() {
+		var label = body.querySelector('[data-gen-custom-input="label"]').value.trim();
+		var values = Model.parseValues(body.querySelector('[data-gen-custom-input="value"]').value);
+		otherNote = '';
+		var match = Subjects.find(label, values);
+		if (!label && values.length === 0) {
+			otherNote = 'Type a label, a value or both.';
+		} else if (match && match.listKey === Subjects.getActiveList()) {
+			checked[Subjects.subjectId(match.category, match.subject)] = true;
+			otherNote = match.category.name + ' › ' + match.subject.name + ' is in the list above' +
+				(Subjects.isInDepth(match.subject, depth)
+					? ', so it is now ticked.'
+					: ', at a deeper renovation depth.');
+		} else {
+			var subject = Subjects.customSubject(label, values);
+			var exists = customs().some(function (s) { return s.id === subject.id; });
+			if (!exists) addedCustoms.push(subject);
+			checkedCustom[subject.id] = true;
+		}
+		renderBody();
+		body.querySelector('[data-gen-custom-input="label"]').focus();
+	}
+
+	function removeCustom(id) {
+		addedCustoms = addedCustoms.filter(function (s) { return s.id !== id; });
+		delete checkedCustom[id];
+		renderBody();
+	}
+
+	/* ---------- Rendering ---------- */
+
 	function depthsHtml() {
-		return Subjects.DEPTHS.map(function (d) {
+		var depths = Subjects.depths();
+		if (depths.length === 1) return '<span class="gen-depth-fixed">' + escapeHtml(depths[0].name) + '</span>';
+		return depths.map(function (d) {
 			return '<label class="gen-depth">' +
 				'<input type="radio" name="gen-depth" value="' + escapeHtml(d.key) + '"' +
 				(d.key === depth ? ' checked' : '') + ' /> ' + escapeHtml(d.name) +
 				'</label>';
 		}).join('');
+	}
+
+	function checkboxHtml(attribute, id, name, enabled, isChecked) {
+		return '<input type="checkbox" ' + attribute + '="' + escapeHtml(id) + '"' +
+			(isChecked && enabled ? ' checked' : '') + (enabled ? '' : ' disabled') + ' />' +
+			'<span>' + escapeHtml(name) + '</span>';
 	}
 
 	function categoriesHtml() {
@@ -53,9 +128,7 @@ window.NovaDM = window.NovaDM || {};
 				var id = Subjects.subjectId(category, subject);
 				var enabled = Subjects.isInDepth(subject, depth);
 				return '<label class="gen-subject' + (enabled ? '' : ' is-disabled') + '">' +
-					'<input type="checkbox" data-gen-subject="' + escapeHtml(id) + '"' +
-					(checked[id] && enabled ? ' checked' : '') + (enabled ? '' : ' disabled') + ' />' +
-					'<span>' + escapeHtml(subject.name) + '</span>' +
+					checkboxHtml('data-gen-subject', id, subject.name, enabled, checked[id]) +
 					'</label>';
 			}).join('');
 			return '<fieldset class="gen-category">' +
@@ -64,10 +137,40 @@ window.NovaDM = window.NovaDM || {};
 		}).join('');
 	}
 
+	function otherHtml() {
+		var list = customs();
+		var items = list.map(function (subject) {
+			var remove = subject.isAdded
+				? '<button class="gen-other-remove" type="button" data-gen-remove-custom="' + escapeHtml(subject.id) +
+					'" aria-label="Remove ' + escapeHtml(customName(subject)) + '" title="Remove">&times;</button>'
+				: '';
+			return '<div class="gen-other-item">' +
+				'<label class="gen-subject">' +
+				checkboxHtml('data-gen-custom', subject.id, customName(subject), true, checkedCustom[subject.id]) +
+				'</label>' + remove +
+				'</div>';
+		}).join('');
+		var summary = list.length > 0 ? Util.plural(list.length, 'custom subject') : 'add your own subjects';
+		return '<details class="gen-other"' + (otherOpen ? ' open' : '') + '>' +
+			'<summary class="gen-other-summary"><strong>Other</strong>' +
+			'<span class="note">' + escapeHtml(summary) + '</span></summary>' +
+			(items ? '<div class="gen-other-list">' + items + '</div>' : '') +
+			'<div class="gen-other-add">' +
+				'<input type="text" data-gen-custom-input="label" placeholder="Label, e.g. architectural_element"' +
+					' aria-label="Label" title="Label" />' +
+				'<input type="text" data-gen-custom-input="value" placeholder="Value / options, e.g. windows"' +
+					' aria-label="Value / options" title="Separate several options with ; or ," />' +
+				'<button class="btn" type="button" data-gen="add-custom">Add</button>' +
+			'</div>' +
+			(otherNote ? '<div class="note">' + escapeHtml(otherNote) + '</div>' : '') +
+			'</details>';
+	}
+
 	function renderBody() {
 		if (checkedList !== Subjects.getActiveList()) {
 			checked = {};
 			checkedList = Subjects.getActiveList();
+			depth = deepestDepth();
 		}
 		body.innerHTML =
 			'<div class="gen-row">' + EditorForm.subjectListToggleHtml() + '</div>' +
@@ -75,6 +178,7 @@ window.NovaDM = window.NovaDM || {};
 			'<span class="note">Renovation depth</span>' + depthsHtml() +
 			'</div>' +
 			'<div class="gen-categories">' + categoriesHtml() + '</div>' +
+			otherHtml() +
 			'<div class="note">Source: ' + escapeHtml(Subjects.listName()) + '</div>';
 		updateCount();
 	}
@@ -82,13 +186,14 @@ window.NovaDM = window.NovaDM || {};
 	function switchList(key) {
 		if (key === Subjects.getActiveList()) return;
 		Subjects.setActiveList(key);
+		otherNote = '';
 		renderBody();
 		EditorForm.renderEditorForm();
 	}
 
 	function updateCount() {
-		var n = selectedIds().length;
-		countEl.textContent = n + ' subject' + (n === 1 ? '' : 's') + ' selected';
+		var n = selectedIds().length + selectedCustoms().length;
+		countEl.textContent = Util.plural(n, 'subject') + ' selected';
 		generateBtn.disabled = n === 0;
 	}
 
@@ -96,21 +201,24 @@ window.NovaDM = window.NovaDM || {};
 		eachSubject(function (id, subject) {
 			if (Subjects.isInDepth(subject, depth)) checked[id] = value;
 		});
+		customs().forEach(function (subject) { checkedCustom[subject.id] = value; });
 		renderBody();
 	}
 
 	/** Replaces the tree with the checked subjects; the version history is kept, so this is an unsaved change. */
 	function generate() {
 		var ids = selectedIds();
-		if (ids.length === 0) return;
+		var chosenCustoms = selectedCustoms();
+		var n = ids.length + chosenCustoms.length;
+		if (n === 0) return;
 		var hasTree = Model.root.children.length > 0;
-		if (hasTree && !confirm('Replace the current tree with a new tree of ' + ids.length + ' subject' +
-			(ids.length === 1 ? '' : 's') + '? You can undo this.')) {
+		if (hasTree && !confirm('Replace the current tree with a new tree of ' + Util.plural(n, 'subject') +
+			'? You can undo this.')) {
 			return;
 		}
 		var rootId = hasTree ? Model.root.children[0].id : null;
 		var versionTrees = History.getState().snapshots.map(function (s) { return s.tree; });
-		Model.replaceTree(Subjects.treeSpecs(ids, rootId), versionTrees);
+		Model.replaceTree(Subjects.treeSpecs(ids, chosenCustoms, rootId), versionTrees);
 		closePanel();
 		Render.renderTree();
 		EditorForm.renderEditorForm();
@@ -120,6 +228,7 @@ window.NovaDM = window.NovaDM || {};
 	/* ---------- Opening and closing ---------- */
 
 	function openPanel() {
+		otherNote = '';
 		renderBody();
 		var top = openBtn.offsetTop + openBtn.offsetHeight + PANEL_GAP;
 		panel.style.top = top + 'px';
@@ -146,12 +255,18 @@ window.NovaDM = window.NovaDM || {};
 			switchList(listBtn.getAttribute('data-subject-list'));
 			return;
 		}
+		var removeBtn = e.target.closest('[data-gen-remove-custom]');
+		if (removeBtn) {
+			removeCustom(removeBtn.getAttribute('data-gen-remove-custom'));
+			return;
+		}
 		var btn = e.target.closest('[data-gen]');
 		if (!btn || btn.disabled) return;
 		var action = btn.getAttribute('data-gen');
 		if (action === 'close') closePanel();
 		else if (action === 'select-all') setAll(true);
 		else if (action === 'clear') setAll(false);
+		else if (action === 'add-custom') addCustom();
 		else if (action === 'generate') generate();
 	});
 
@@ -163,8 +278,21 @@ window.NovaDM = window.NovaDM || {};
 		} else if (input.hasAttribute('data-gen-subject')) {
 			checked[input.getAttribute('data-gen-subject')] = input.checked;
 			updateCount();
+		} else if (input.hasAttribute('data-gen-custom')) {
+			checkedCustom[input.getAttribute('data-gen-custom')] = input.checked;
+			updateCount();
 		}
 	});
+
+	panel.addEventListener('keydown', function (e) {
+		if (e.key !== 'Enter' || !e.target.hasAttribute('data-gen-custom-input')) return;
+		e.preventDefault();
+		addCustom();
+	});
+
+	panel.addEventListener('toggle', function (e) {
+		if (e.target.classList && e.target.classList.contains('gen-other')) otherOpen = e.target.open;
+	}, true);
 
 	document.addEventListener('click', function (e) {
 		if (panel.hidden || panel.contains(e.target) || openBtn.contains(e.target)) return;

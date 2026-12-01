@@ -580,19 +580,41 @@ file format is unchanged.
   saying which list it is from. One that is in neither list (e.g. from
   an older file) shows as a custom subject.
 - **Generate tree** (top right of the tree panel) – a checklist of all
-  subjects. Each subject names the shallowest renovation depth it belongs
-  to (`depth`: `minor`, `moderate`, `deep` or `whole`); depths are
-  cumulative, so choosing Moderate also allows the Minor subjects and
-  greys out the rest, as in PARADIS. Whole building allows everything.
-  Generate tree replaces the tree with an AND root node holding one AND
-  Subject node per checked subject. The root node keeps its id, profiles
-  and the version history are kept, and the new tree is an unsaved,
-  undoable change.
+  subjects. Each list has its own renovation depths (`depths` in
+  `subjects.js`). The NovaDM list has Minor, Moderate and Deep: each
+  subject names the shallowest depth it belongs to (`depth`: `minor`,
+  `moderate` or `deep`); depths are cumulative, so choosing Moderate
+  also allows the Minor subjects and greys out the rest, as in PARADIS,
+  and Deep allows everything. The Danish Energy Agency list has a single
+  depth, "Whole building (fully customisable)", shown as text instead of
+  a choice: its subjects have no `depth`, and all of them can be ticked.
+  The depth goes back to the list's deepest one when the list changes.
+- **Other** (below the categories, in both lists) – custom subjects, in
+  a collapsed section whose heading counts them ("Other  3 custom
+  subjects", or "add your own subjects" while there are none), like a version's changes in the version flyout. Its Label
+  and Value / options fields take the same free text as a custom
+  subject in the editor panel (several options separated by `;` or `,`);
+  Add (or Enter) adds the subject and ticks it. A label and value that
+  name a subject of the list in use tick that subject instead. The
+  section lists every custom subject of the document (a Subject node,
+  with a label or a value, that is in neither list) found in the tree
+  on screen and in every version (`Subjects.customSubjects`), plus the
+  ones added in the panel; those added ones have a × to remove them
+  until they are in the document. Custom subjects are not a separate
+  part of the file: once generated, they are Subject nodes of the tree
+  and are saved with it, so they come back under Other when the file is
+  imported again. One added but never generated is kept only until the
+  page is closed. Custom subjects are shared by both lists, keep their
+  ticks when the list changes and are never greyed out by the depth.
+- Generate tree replaces the tree with an AND root node holding one AND
+  Subject node per checked subject, the list's subjects first and then
+  the custom ones. The root node keeps its id, profiles and the version
+  history are kept, and the new tree is an unsaved, undoable change.
 
-The depth of each subject is a first guess, inferred from PARADIS's
-four levels (Minor: exterior walls, windows, doors, balcony, solar
+The depth of each NovaDM subject is a first guess, inferred from
+PARADIS's levels (Minor: exterior walls, windows, doors, balcony, solar
 shading; Moderate: adds roof, floors, ceilings, interior walls and
-doors; Deep: adds HVAC, renewable energy, structure, sewage; Whole: the
+doors; Deep: adds HVAC, renewable energy, structure, sewage and the
 rest). Edit the `depth` fields in `subjects.js` to change it.
 
 ## Calculations tab

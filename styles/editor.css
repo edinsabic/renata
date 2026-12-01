@@ -1550,6 +1550,73 @@ main {
 	cursor: not-allowed;
 }
 
+.gen-depth-fixed { font-size: 0.85rem; }
+
+.gen-other {
+	padding-top: 10px;
+	border-top: 1px solid var(--color-border-soft);
+}
+
+.gen-other-summary {
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+.gen-other-summary .note { margin-left: 8px; }
+
+.gen-other-list {
+	margin-top: 8px;
+	columns: 2 200px;
+	column-gap: 24px;
+}
+
+.gen-other-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	break-inside: avoid;
+}
+
+.gen-other-item .gen-subject { min-width: 0; }
+
+.gen-other-item .gen-subject span { overflow-wrap: anywhere; }
+
+.gen-other-remove {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-sm);
+	background-color: transparent;
+	color: var(--color-ink-muted);
+	font-size: 1rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.gen-other-remove:hover {
+	background-color: var(--color-border-soft);
+	color: var(--color-danger);
+}
+
+.gen-other-add {
+	display: flex;
+	gap: 6px;
+	margin: 8px 0 4px;
+}
+
+.gen-other-add input {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background-color: var(--color-surface);
+	color: var(--color-ink);
+	font-size: 0.85rem;
+}
+
 .gen-footer {
 	display: flex;
 	flex-shrink: 0;
