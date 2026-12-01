@@ -30,8 +30,8 @@ and Schultz & Kamari (2025) follows it, and so does any tree in the 2021
 paper's *normal form* (every edge joins an And and a Xor node). It stays
 by agreement with the supervisor.
 
-**Adding a parent** (`Model.addParent`, the "+ AND parent" / "− XOR
-parent" buttons in the editor panel) puts a new, empty node in the
+**Adding a parent** (`Model.addParent`, the "+ AND" / "− XOR" buttons
+under "Add a parent" in the editor panel) puts a new, empty node in the
 selected node's place, with the selected node as its only child. The new
 node joins the selected node's siblings, so by Rule 1 it takes their
 kind and only the matching button is enabled; a node without siblings
@@ -291,6 +291,22 @@ Calculations data through `NovaDM.CalculationsTab`, referenced lazily
   (a field with a `data-typing-key` counts as one field). Loading the
   example, clearing the tree and importing a file also replace the
   Calculations data, in the same single step.
+- **Editor panel sections** (Action tree tab): the top of the panel
+  (`.palette`, static in `index.html`) is a grid of three columns,
+  "Drag onto the tree", "Add a child" and "Add a parent", with an AND
+  row and an XOR row: the AND/XOR node to drag, then "+ AND" / "− XOR"
+  buttons that add a child below or a parent above the selected node.
+  The column titles say child or parent, so the buttons don't. The
+  buttons are disabled while no node is selected or the sibling rule
+  doesn't allow that kind (`EditorForm.updateAddButtons`); the notes on
+  locked kinds sit under the grid. The node's kind is in the tooltip of
+  the AND/XOR node ("all its children are selected" / "one of its
+  children is selected"). Below, "Edit the selected node" holds Kind,
+  Class, the Subject/Approach/Feature menu, Label, Value / options,
+  Option constraints, and Delete at the bottom; Class stays right above
+  the menu it controls. The top stays put; the edit section scrolls.
+  The section titles share one style (`.palette-label`, `<h3>`). At the
+  narrowest page size (1,097 px) two column titles wrap onto two lines.
 - **Drag and drop** (`tree-interactions.js`): an AND or XOR node from the
   editor panel, or a node of the tree, dropped onto a node becomes that
   node's last child. Dropped on an empty part of the tree area, it

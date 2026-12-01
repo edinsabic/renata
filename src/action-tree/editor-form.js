@@ -19,6 +19,7 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 	var escapeHtml = Util.escapeHtml;
 	var formHost = document.getElementById('editor-form-host');
 	var subjectMenu = document.getElementById('subject-menu');
+	var paletteNote = document.getElementById('palette-note');
 
 	var customNodeId = null;
 	var rename = null;
@@ -127,22 +128,37 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			'</div>';
 	}
 
+	function updateAddButtons(node) {
+		var lockedKind = node ? Model.siblingKind(node, null) : null;
+		var lockedParentKind = node ? Model.lockedParentKind(node) : null;
+		document.getElementById('add-and-child').disabled = !node || !Model.canAcceptKind(node, 'AND', null);
+		document.getElementById('add-xor-child').disabled = !node || !Model.canAcceptKind(node, 'XOR', null);
+		document.getElementById('add-and-parent').disabled = !node || lockedParentKind === 'XOR';
+		document.getElementById('add-xor-parent').disabled = !node || lockedParentKind === 'AND';
+		var notes = [];
+		if (lockedKind) notes.push('Children are locked to ' + lockedKind + ' – all siblings must match.');
+		if (lockedParentKind) {
+			notes.push('A new parent is locked to ' + lockedParentKind + ' – it must match this node\'s siblings.');
+		}
+		paletteNote.textContent = notes.join(' ');
+		paletteNote.hidden = notes.length === 0;
+	}
+
 	function formHtml(node) {
-		var lockedKind = Model.siblingKind(node, null);
-		var lockedParentKind = Model.lockedParentKind(node);
 		var classOptions = Model.NODE_CLASSES.map(function (c) {
 			return '<option value="' + c + '"' + (node.nodeClass === c ? ' selected' : '') + '>' +
 				(c || '(none)') + '</option>';
 		}).join('');
 
-		return '<div class="editor-form">' +
+		return '<section class="editor-form" aria-labelledby="editor-edit-title">' +
+			'<h3 id="editor-edit-title" class="palette-label">Edit the selected node</h3>' +
 			'<div class="field-row">' +
 				'<div class="field">' +
 					'<label>Kind</label>' +
 					'<div class="kind-display">' + Render.badgeHtml(node) + '<strong>' + node.kind + '</strong></div>' +
 				'</div>' +
 				'<div class="field">' +
-					'<label>Class</label>' +
+					'<label for="f-class">Class</label>' +
 					'<select id="f-class">' +
 						classOptions +
 					'</select>' +
@@ -155,36 +171,18 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 				'<div class="value-chip-row" id="f-value-chips"></div>' +
 				'<div class="note">Click an option to cycle default / always / never.</div>' +
 			'</div>' +
-			'<div class="editor-add-row">' +
-				'<button class="btn" id="add-and-child" type="button"' +
-					(Model.canAcceptKind(node, 'AND', null) ? '' : ' disabled') + '>+ AND child</button>' +
-				'<button class="btn" id="add-xor-child" type="button"' +
-					(Model.canAcceptKind(node, 'XOR', null) ? '' : ' disabled') + '>− XOR child</button>' +
-			'</div>' +
-			(lockedKind
-				? '<div class="note">Children are locked to ' + lockedKind + ' – all siblings must match.</div>'
-				: '') +
-			'<div class="editor-add-row">' +
-				'<button class="btn" id="add-and-parent" type="button"' +
-					(lockedParentKind === 'XOR' ? ' disabled' : '') + '>+ AND parent</button>' +
-				'<button class="btn" id="add-xor-parent" type="button"' +
-					(lockedParentKind === 'AND' ? ' disabled' : '') + '>− XOR parent</button>' +
-			'</div>' +
-			(lockedParentKind
-				? '<div class="note">A new parent is locked to ' + lockedParentKind +
-					' – it must match this node\'s siblings.</div>'
-				: '') +
 			'<div class="editor-actions">' +
 				'<button class="btn danger" id="delete-node" type="button">' +
 					escapeHtml(Render.deleteLabel(node)) +
 				'</button>' +
 			'</div>' +
-			'</div>';
+			'</section>';
 	}
 
 	function renderEditorForm() {
 		closeMenu();
 		var node = selectedNode();
+		updateAddButtons(node);
 		if (!node) {
 			formHost.innerHTML = '<div class="editor-empty">' +
 				'Select a node in the tree to edit it, or drag a new AND/XOR node in.</div>';
@@ -236,10 +234,6 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 			on('f-value', 'keydown', flushEditOnTab);
 			on('f-value', 'blur', finishTyping);
 		}
-		on('add-and-child', 'click', function () { addChildTo(node, 'AND'); });
-		on('add-xor-child', 'click', function () { addChildTo(node, 'XOR'); });
-		on('add-and-parent', 'click', function () { addParentTo(node, 'AND'); });
-		on('add-xor-parent', 'click', function () { addParentTo(node, 'XOR'); });
 		on('delete-node', 'click', function () { deleteNode(node); });
 	}
 
@@ -619,6 +613,14 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 	});
 
 	window.addEventListener('resize', closeMenu);
+
+	[['add-and-child', addChildTo, 'AND'], ['add-xor-child', addChildTo, 'XOR'],
+		['add-and-parent', addParentTo, 'AND'], ['add-xor-parent', addParentTo, 'XOR']].forEach(function (button) {
+		on(button[0], 'click', function () {
+			var node = selectedNode();
+			if (node) button[1](node, button[2]);
+		});
+	});
 
 	document.addEventListener('pointerdown', flushEdit, true);
 	document.addEventListener('mousedown', function () { mouseIsDown = true; }, true);

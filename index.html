@@ -123,17 +123,30 @@
 					<span class="viewport-box-label">Editor panel</span>
 					<div class="viewport-box viewport-editor-panel">
 						<div class="palette">
-							<span class="palette-label">Drag onto the tree</span>
-							<div class="palette-item" draggable="true" data-new-kind="AND">
-								<span class="node-badge neutral">+</span>
-								<span>AND node</span>
-								<span class="hint">all children</span>
+							<div class="palette-grid">
+								<h3 class="palette-label">Drag onto the tree</h3>
+								<h3 class="palette-label">Add a child</h3>
+								<h3 class="palette-label">Add a parent</h3>
+								<div class="palette-item" draggable="true" data-new-kind="AND"
+									title="AND node: all its children are selected">
+									<span class="node-badge neutral">+</span>
+									<span>AND node</span>
+								</div>
+								<button id="add-and-child" class="btn palette-btn" type="button" disabled
+									title="Add an AND child to the selected node">+ AND</button>
+								<button id="add-and-parent" class="btn palette-btn" type="button" disabled
+									title="Add an AND parent above the selected node">+ AND</button>
+								<div class="palette-item" draggable="true" data-new-kind="XOR"
+									title="XOR node: one of its children is selected">
+									<span class="node-badge neutral">&minus;</span>
+									<span>XOR node</span>
+								</div>
+								<button id="add-xor-child" class="btn palette-btn" type="button" disabled
+									title="Add an XOR child to the selected node">&minus; XOR</button>
+								<button id="add-xor-parent" class="btn palette-btn" type="button" disabled
+									title="Add an XOR parent above the selected node">&minus; XOR</button>
 							</div>
-							<div class="palette-item" draggable="true" data-new-kind="XOR">
-								<span class="node-badge neutral">&minus;</span>
-								<span>XOR node</span>
-								<span class="hint">one of</span>
-							</div>
+							<p id="palette-note" class="note palette-note" hidden></p>
 						</div>
 						<div id="editor-form-host"></div>
 					</div>

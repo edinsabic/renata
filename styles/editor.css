@@ -1255,21 +1255,35 @@ main {
 }
 
 .palette-label {
-	margin-bottom: 2px;
+	margin: 0 0 2px;
 	color: var(--color-ink-muted);
 	font-size: 0.75rem;
+	font-weight: 400;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
+}
+
+.palette-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+	gap: 8px 6px;
+}
+
+.palette-grid .palette-label {
+	align-self: end;
+	margin: 0;
 }
 
 .palette-item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	min-width: 0;
 	padding: 8px 10px;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
 	background-color: var(--color-surface);
+	white-space: nowrap;
 	cursor: grab;
 	user-select: none;
 }
@@ -1278,11 +1292,14 @@ main {
 
 .palette-item.dragging { opacity: 0.4; }
 
-.palette-item .hint {
-	margin-left: auto;
-	color: var(--color-ink-muted);
-	font-size: 0.72rem;
+.palette-btn {
+	min-width: 0;
+	padding: 6px;
+	font-size: 0.85rem;
+	white-space: nowrap;
 }
+
+.palette-note { margin: 0; }
 
 .editor-form {
 	display: flex;
