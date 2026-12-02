@@ -367,18 +367,20 @@ Calculations data through `NovaDM.CalculationsTab`, referenced lazily
   "Build a tree in the Action tree tab, or click "Load example"." with
   "(No nodes yet.)" on the next line.
 
-## Quick start and Documentation
+## Quick start and Help
 
 The page has two guides for two readers. The **Quick start** is for
 someone who has never seen the tool and has a few minutes, such as a
-reviewer arriving from the PROBONO dashboard. The **Documentation** is
-the detailed reference, for looking things up.
+reviewer arriving from the PROBONO dashboard. **Help** is the detailed
+reference, for looking things up.
 
-- **Two buttons**, "Quick start" and "Documentation", sit at the top
-  right of the page, level with the RENATA logo. Each opens only its own
-  guide in the place of the two tabs (`data-guide` holds the panel's id:
-  `#quick-start`, `#tutorial`; the Documentation's id and the `tutorial-`
-  classes keep the feature's first name). The button shows pressed and
+- **Two buttons**, "Quick start" and "Help", sit at the top right of the
+  page, level with the RENATA logo. Each opens only its own guide in the
+  place of the two tabs (`data-guide` holds the panel's id:
+  `#quick-start`, `#tutorial`). Help was first called the Tutorial and
+  then the Documentation; its id, the `tutorial-` classes and names such
+  as `documentation-btn`, `quick-start-to-documentation` and
+  `documentationText` keep those names. The button shows pressed and
   neither tab is highlighted. "Back to the editor" or the button again
   goes back to the tab that was open; a tab goes to that tab. A guide
   keeps its scroll position, so a reader can flip between the steps and
@@ -388,7 +390,7 @@ the detailed reference, for looking things up.
   profile or version flyout stay as they were. Ctrl+Z and Ctrl+Y do
   nothing while a guide is open, so they never change a document that
   isn't on screen, and Esc leaves an open flyout alone.
-- **Tab labels:** every Quick start part and every Documentation topic
+- **Tab labels:** every Quick start part and every Help topic
   has a small grey label beside its heading saying which tab it is about
   ("Action tree tab", "Calculations tab", "Both tabs"; `.tutorial-where`).
   What RENATA is for, Tips and Glossary have none.
@@ -402,39 +404,56 @@ the detailed reference, for looking things up.
 - **The model** is the SEEDS booklet, in logic rather than in form: an
   objective in the user's words, task-oriented steps, one sentence per
   idea, very visual. It opens with three cards (Why RENATA, Who it is
-  for, How to start) and the objective as a quote, followed by four
-  parts: Build the tree, Watch the scenario space, Add numbers, read the
-  KPIs, and Keep your work.
+  for, How to start) and the objective as a quote, followed by five
+  parts: Build the tree, Add the door, watch the scenario space (both on
+  the Action tree tab), Add numbers, read the KPIs, Keep your work (both
+  on the Calculations tab) and Back to the tree, so the story moves
+  between the Action tree and Calculations tabs only twice. Flipping
+  between the guide and the editor is up to the reader: the How to start
+  card says to do it as often as they like.
 - **At most 25 steps, a hard limit.** The numbers run on through all the
   parts, and the marks in the pictures match them. A new step means
   merging or dropping another. The text says "in a few minutes", not a
   measured time.
-- **The story** starts from Clear tree and types everything itself, two
-  minor subjects of the NovaDM list (Windows and Solar shading) with made-up
-  numbers, so it needs no local file and also works once the tool is
-  hosted. Save as new version comes before Export file on purpose, so
-  Export file asks nothing; Clear tree and Load example tree do ask, hence
-  "then OK".
+- **The story** goes top-down, as architects work: an old flat (the AND
+  root node), broken down into its windows and its front door (two minor
+  subjects of the NovaDM list, Architectural › Windows and Exterior doors),
+  each with one Feature node of options (`glazing`: `keep_double`,
+  `replace_triple`; `door_material`: `keep_current`, `wood`, `steel`) and
+  made-up numbers. It starts from Clear tree and types everything itself,
+  so it needs no local file and also works once the tool is hosted. Each
+  step says where a control is (at the top of the editor panel, below the
+  graph, a box's name or its menu). Keep your work happens on the
+  Calculations tab, whose Export file is the same as the Action tree tab's,
+  and step 23 says so: one file holds both tabs' work. Save as new version
+  comes before Export file on purpose, so Export file asks nothing; Clear
+  tree and Load example tree do ask, hence "then OK". The report scrolls
+  the tab down, so step 21 says to scroll back up.
 - **The steps quote these numbers**: a scenario space size of 1, 2, 6
-  (2 ways × 3 ways), then 2 (`shutters` always), 4 (never) and 6 again;
-  `cost` 82,000 DKK and `gwp` 5,400 kg CO₂e for `replace_triple` and
-  `shutters`; over all 6 scenarios a mean Cost of 42,000 DKK and a mean GWP
-  of 2,750 kg CO₂e; and 2,560 for the example at the end. Check them when a
+  (2 ways × 3 ways), then 2 (`steel` always), 4 (never) and 6 again;
+  `cost` 82,000 DKK and `gwp` 5,400 kg CO₂e for `replace_triple` (52,000
+  DKK, 3,900 kg) and `steel` (30,000 DKK, 1,500 kg; `wood` is 18,000 DKK,
+  900 kg); over all 6 scenarios a mean Cost of 42,000 DKK and a mean GWP
+  of 2,750 kg CO₂e, which the Action tree tab's bottom bar then shows as
+  the exact mean; and 2,560 for the example at the end. Check them when a
   control's name, the starter data or the example changes.
-- **Pictures** are `resources/tutorial/quick-start-1.png` to `-13.png`:
-  screenshots of the story at each step, taken in headless Chrome at 1,280
-  CSS pixels wide and twice the pixel density, with the marks burnt in
-  (a dashed blue frame, a numbered circle, an arrow). They are cropped
-  below the page's header, so a new title or logo doesn't make them stale,
-  and shown beside their steps, at most 330 pixels tall, opening at full
-  size when clicked. A picture shows the state its number describes:
-  the chip marked 12 is green, because step 12 makes it green. A change to
-  the look of those screens means taking them again.
+- **Pictures** are `resources/tutorial/quick-start-1.png` to `-9.png`, one
+  per group of steps: screenshots of the story, taken in headless Chrome
+  at 1,280 × 820 CSS pixels (picture 2, with the subject menu open
+  downwards below the Class field, at 1,280 × 1,000) and twice the pixel
+  density, with the marks burnt in (a dashed blue frame, a numbered
+  circle, an arrow). They are cropped below the page's header, so a new
+  title or logo doesn't make them stale (picture 3 shows only the editor
+  panel, picture 7 only the report's head and KPI cards), and shown beside
+  their steps, at most 330 pixels tall, opening at full size when clicked.
+  A picture shows the state its numbers describe: the chip marked 12 is
+  green, because step 12 makes it green. A change to the look of those
+  screens means taking them again.
 - **Layout:** text left, picture right (`.quick-row`), in a column up to
   1,120 pixels wide. There is no contents list and no search box, as it is
   short enough to read from the top.
 
-### Documentation
+### Help
 
 - It has a **contents list** on the left and the text on the right, in
   sections without numbers (`<section id="tutorial-…">`, reached by plain
@@ -444,12 +463,12 @@ the detailed reference, for looking things up.
   Calculations tab, Formulas), and the text follows that order. It marks
   the section at the top of the text, the last one once the text is
   scrolled to the end, and a link just clicked.
-- **Search the documentation**, a box in the head between the title and
-  "Back to the editor", finds a text in the Documentation's text only (not
+- **Search Help**, a box in the head between the title and "Back to the
+  editor", finds a text in Help's text only (not
   the contents list or the Quick start). It works much like Ctrl+F:
   - a phrase may run through bold text, code and links, but not from one
     paragraph, list item or table cell into the next. The text of the
-    whole Documentation is read once, on the first search, as it never
+    whole of Help is read once, on the first search, as it never
     changes while the page is open;
   - it ignores case and treats any run of spaces and line breaks as one
     space, and look-alike characters as the same: `CO2` finds CO₂, `m2K`
@@ -467,8 +486,13 @@ the detailed reference, for looking things up.
   a "Try it" box (nine in all) with a few steps on the example the editor
   opens with; the first says that Load example tree brings it back. What
   RENATA is for opens in plain words, says that RENATA builds on
-  NovaDM, and takes NovaDM's six core concepts word for word from the
-  NovaDM literature; the Glossary uses the same words for those concepts.
+  NovaDM, and gives NovaDM's six core concepts in plain words after
+  Section 3 of Schultz and Kamari (2025), Help's reference
+  [1]: an action has a subject, its approaches and a set of feature
+  values, and a scenario has at most one action per subject. It adds
+  that in RENATA every subject under the AND root node is part of every
+  scenario, so leaving a subject as it is is one of its options (such as
+  `keep_current`). The Glossary uses the same words for those concepts.
   Profiles shows the dot and the chip in their three states as a small
   table drawn with the editor's own styles (`.tutorial-marks`), so it
   can't go out of date. Formulas is the full reference, for super users.
@@ -479,21 +503,23 @@ the detailed reference, for looking things up.
   images; the logos are in `resources/logos/`):
   - `novadm-concepts.svg` (Figure 1, What RENATA is for): NovaDM's six
     concepts as a UML diagram, redrawn by hand as SVG from Figure 5 of
-    Schultz and Kamari (2025), the Documentation's reference [1];
+    Schultz and Kamari (2025), Help's reference [1];
   - screenshots of the editor on the example it opens with, taken in
     headless Chrome at 1,280 CSS pixels wide and twice the pixel density
     (PNG): `action-tree-tab.png` (the List layout with `windows_glazing`
-    selected), `diagram-layout.png` (only the facade's part of the tree,
+    selected; the editor panel has the add buttons at its top),
+    `diagram-layout.png` (only the facade's part of the tree,
     in the Diagram layout fitted to a 1,920-pixel window),
     `profile-marks.png` ("Energy upgrade" loaded, plus `replace` of
     `roof_replacement` marked never by hand), `version-history.png`
-    ("Initial version" selected), `calculations-tab.png` (`cost`
+    ("Initial version" selected, so Open is blue and a note says which
+    version the editor still shows), `calculations-tab.png` (`cost`
     selected) and `report.png` (the KPI cards of a 30-scenario sample).
 
   A change to the look of those screens means taking them again.
 - **Citations** are numbered as in LaTeX, "[1, 2]", each number a link to
   its entry in a "References" list at the end of the section that cites
-  it. The numbers run through the whole Documentation, so a source keeps
+  it. The numbers run through the whole of Help, so a source keeps
   its number wherever it is cited: [1] Schultz and Kamari (2025), [2] the
   Danish Energy Agency's page and [3] Kamari et al. (2019), Tables 1 and 2.
 - **The "Try it" steps quote the example's numbers**: 2,560 scenarios,
@@ -1152,7 +1178,7 @@ direction, and how should ground floors be handled? Should windows and
 doors be included through U_w, and with what areas? Can thermal bridges
 be ignored for now?
 
-**As a worked example** (for the thesis and the Documentation), after
+**As a worked example** (for the thesis and Help), after
 importing `sample-tree-with-u-value.json`:
 
 1. Calculations tab, every picker on `keep_current` / `keep_double`:

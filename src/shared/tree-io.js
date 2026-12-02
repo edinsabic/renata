@@ -171,7 +171,8 @@ NovaDM.TreeIO = (function (Model, History, Render, EditorForm, TreeGenerator, Po
 	}
 
 	exportBtns.forEach(function (btn) {
-		btn.title = 'Save the tree, its versions, profiles and numbers as a ' + FORMAT.extension + ' file';
+		btn.title = 'Save the tree, its versions, profiles and numbers as one ' + FORMAT.extension +
+			' file, the same on both tabs';
 		btn.addEventListener('click', exportFile);
 	});
 

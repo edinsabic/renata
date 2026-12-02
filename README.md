@@ -5,7 +5,7 @@
 	</picture>
 </h1>
 
-Renovating a building means choosing between a great many options. RENATA builds on the Renovation Domain Model (NovaDM), a formal modelling framework for supporting renovation design and decision-making. Lay out the options as an action tree, see how many scenarios they add up to, and compare those scenarios on cost, CO₂ and any other KPI.
+Renovating a building means choosing between a great many options. RENATA builds on the Renovation Domain Model (NovaDM), a formal modelling framework for defining the renovation actions of a project and exploring the scenarios they lead to. Lay out the options as an action tree, see how many scenarios they add up to, and compare those scenarios on cost, CO₂ and any other KPI.
 
 RENATA was built as part of a joint MSc thesis at Aarhus University on visual authoring tools for renovation.
 
@@ -15,7 +15,7 @@ RENATA was built as part of a joint MSc thesis at Aarhus University on visual au
 2. Unzip the file.
 3. Open `index.html` in your browser.
 
-RENATA opens with an example tree that uses made-up numbers. For a short walk-through, click **Quick start** at the top right of the page. **Documentation**, next to it, covers everything in detail.
+RENATA opens with an example tree that uses made-up numbers. For a short walk-through, click **Quick start** at the top right of the page. **Help**, next to it, covers everything in detail.
 
 Your work stays on your computer. Use **Export file** to save it as a `.json` file, and **Import file** to open it again.
 
@@ -44,6 +44,7 @@ styles/           Stylesheet
 resources/        Images
 examples/         Example trees, including the K45 case
 spec/             Data model and file format
+LICENSE           MIT License
 ```
 
 ## Motivation
@@ -52,4 +53,6 @@ RENATA is inspired by a lack of NovaDM tangible tools and solves a specific prob
 
 ## License
 
-To be added.
+RENATA is released under the [MIT License](LICENSE): you may use, change and share it, as long as the copyright notice comes along.
+
+RENATA is the software part of a joint MSc thesis by Edin Šabić and Sarah Rešić at Aarhus University (2027). If you use RENATA or build on it in academic work, please cite the thesis.

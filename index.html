@@ -29,7 +29,7 @@
 			title="See what RENATA does in a few minutes, step by step">Quick start</button>
 		<button id="documentation-btn" class="tutorial-btn" type="button" aria-pressed="false" data-guide="tutorial"
 			title="Look up the details: action trees, profiles, versions, files, calculations and formulas">
-			Documentation
+			Help
 		</button>
 	</div>
 </header>
@@ -86,7 +86,7 @@
 								title="Load the example tree, which also replaces the versions, profiles and numbers">
 								Load example tree</button>
 							<button id="clear-tree-btn" class="btn" type="button"
-								title="Remove the tree with its versions and profiles; the Calculations tab starts over too">
+								title="Remove the tree with its versions and profiles, and reset the Calculations tab">
 								Clear tree</button>
 							<button id="import-file-btn" class="btn" type="button" data-file-action="import">
 								Import file</button>
@@ -355,12 +355,17 @@
 						</div>
 						<div class="quick-card">
 							<h3>How to start</h3>
-							<p>Start on the <strong>Action tree</strong> tab, and flip with
-								<strong>Back to the editor</strong> and <strong>Quick start</strong>.</p>
+							<p>Flip between the steps and the editor as often as you like: <strong>Back to
+								the editor</strong> and <strong>Quick start</strong> switch between the two.</p>
 						</div>
 					</div>
-					<p class="quick-goal">&ldquo;As a designer early in a renovation project, I want to see how many
-						ways I could renovate a building, and what they would cost.&rdquo;</p>
+					<p class="quick-goal">&ldquo;I am renovating an old flat. Before drawing anything, I want to see
+						how many ways there are to renovate its windows and its front door, and what each would
+						cost.&rdquo;</p>
+					<p>
+						You start from the flat as a whole, break it down into the windows and the door, and give
+						each of them its options.
+					</p>
 				</section>
 				<section>
 					<div class="tutorial-section-head">
@@ -373,98 +378,76 @@
 								<li><span class="quick-number">1</span><span>On the <strong>Action tree</strong> tab,
 									click <strong>Clear tree</strong>, then <strong>OK</strong>.</span></li>
 								<li><span class="quick-number">2</span><span>Drag <strong>AND node</strong> onto
-									<strong>Drop here</strong>. This is the top of your tree.</span></li>
+									<strong>Drop here</strong>. This node is <em>the flat</em>: everything you renovate
+									goes under it.</span></li>
 							</ol>
 							<p class="quick-result">Scenario space size <strong>1</strong></p>
 						</div>
 						<a href="resources/tutorial/quick-start-1.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-1.png" width="1228" height="656"
-								alt="The cleared tree. Clear tree is marked 1, AND node is marked 2, with an arrow to
-									Drop here." />
+							<img src="resources/tutorial/quick-start-1.png" width="1236" height="684"
+								alt="The cleared tree. Clear tree is marked 1, and AND node is marked 2, with an arrow
+									to Drop here." />
 						</a>
 					</div>
 					<div class="quick-row">
 						<div>
 							<ol class="quick-steps" start="3">
-								<li><span class="quick-number">3</span><span>Drag <strong>AND node</strong> onto an
-									empty part of the tree area.</span></li>
-								<li><span class="quick-number">4</span><span>Set <strong>Class</strong> to
-									<strong>Subject</strong>.</span></li>
-							</ol>
-						</div>
-						<a href="resources/tutorial/quick-start-2.png" target="_blank" rel="noopener"
-							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-2.png" width="1228" height="376"
-								alt="A new node under the root node, with an arrow from AND node marked 3. The Class
-									field is marked 4 and reads Subject." />
-						</a>
-					</div>
-					<div class="quick-row">
-						<div>
-							<ol class="quick-steps" start="5">
+								<li><span class="quick-number">3</span><span>Drag <strong>AND node</strong> into
+									<em>the flat</em>.</span></li>
+								<li><span class="quick-number">4</span><span>Under <strong>Edit the selected
+									node</strong>, set <strong>Class</strong> to <strong>Subject</strong>.</span></li>
 								<li><span class="quick-number">5</span><span>Click <strong>Choose a subject</strong>,
-									then <strong>NovaDM</strong>.</span></li>
+									then <strong>NovaDM</strong> at the top of the menu.</span></li>
 								<li><span class="quick-number">6</span><span>Click
 									<strong>Architectural &rsaquo; Windows</strong>.</span></li>
 							</ol>
 						</div>
-						<a href="resources/tutorial/quick-start-3.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-2.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-3.png" width="604" height="417"
-								alt="The subject menu. NovaDM is marked 5, and Windows, under Architectural, is
-									marked 6." />
+							<img src="resources/tutorial/quick-start-2.png" width="1236" height="864"
+								alt="AND node is marked 3, with an arrow to the flat, the AND node at the top of the
+									tree; the Class field is marked 4, NovaDM in the subject menu 5, and Windows, under
+									Architectural, 6." />
 						</a>
 					</div>
 					<div class="quick-row">
 						<div>
 							<ol class="quick-steps" start="7">
-								<li><span class="quick-number">7</span><span>Click <strong>&minus; XOR
-									child</strong>.</span></li>
+								<li><span class="quick-number">7</span><span>Under <strong>Add a child</strong>, at the
+									top of the editor panel, click <strong>&minus; XOR</strong>. The new node holds the
+									windows' options.</span></li>
 								<li><span class="quick-number">8</span><span>Set <strong>Class</strong> to
 									<strong>Feature</strong>.</span></li>
-								<li><span class="quick-number">9</span><span>In <strong>Label</strong>, type
-									<code>glazing</code>.</span></li>
+								<li><span class="quick-number">9</span><span>In <strong>Label</strong>, below the
+									Feature menu, type <code>glazing</code>.</span></li>
 								<li><span class="quick-number">10</span><span>In <strong>Value / options</strong>, type
 									<code>keep_double; replace_triple</code>.</span></li>
 							</ol>
 							<p class="quick-result">Scenario space size <strong>2</strong></p>
 						</div>
-						<a href="resources/tutorial/quick-start-4.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-3.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-4.png" width="422" height="328"
-								alt="The editor panel. XOR child is marked 7, Class 8, Label 9 and Value / options
-									10." />
-						</a>
-					</div>
-					<div class="quick-row">
-						<div>
-							<ol class="quick-steps" start="11">
-								<li><span class="quick-number">11</span><span>Do steps 3 to 10 again for
-									<strong>Individual &rsaquo; Solar shading</strong>, with the label
-									<code>shading</code> and the options <code>none; awnings; shutters</code>.
-									</span></li>
-							</ol>
-							<p class="quick-result">Scenario space size <strong>6</strong></p>
-							<p class="quick-note">2 ways &times; 3 ways = 6 possible renovations.</p>
-						</div>
-						<a href="resources/tutorial/quick-start-5.png" target="_blank" rel="noopener"
-							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-5.png" width="1228" height="656"
-								alt="The finished tree with two subjects. The new subject is marked 11, and the
-									scenario space size at the bottom reads 6." />
+							<img src="resources/tutorial/quick-start-3.png" width="392" height="556"
+								alt="The editor panel. The XOR button under Add a child is marked 7, Class 8, Label 9
+									and Value / options 10." />
 						</a>
 					</div>
 				</section>
 				<section>
 					<div class="tutorial-section-head">
-						<h3>Watch the scenario space</h3>
+						<h3>Add the door, watch the scenario space</h3>
 						<span class="tutorial-where">Action tree tab</span>
 					</div>
 					<div class="quick-row">
 						<div>
-							<ol class="quick-steps" start="12">
-								<li><span class="quick-number">12</span><span>Click the chip <code>shutters</code>:
+							<ol class="quick-steps" start="11">
+								<li><span class="quick-number">11</span><span>Do steps 3 to 10 again for the door:
+									<strong>Architectural &rsaquo; Exterior doors</strong>, with the label
+									<code>door_material</code> and the options <code>keep_current; wood; steel</code>.
+									<span class="quick-result">Scenario space size <strong>6</strong></span>
+									2 ways &times; 3 ways = 6 possible renovations of the flat.</span></li>
+								<li><span class="quick-number">12</span><span>Click the chip <code>steel</code>:
 									green, every scenario has it. <span class="quick-result">Scenario space size
 									<strong>2</strong></span></span></li>
 								<li><span class="quick-number">13</span><span>Click it again: red, no scenario has it.
@@ -473,10 +456,11 @@
 									<span class="quick-result">Scenario space size <strong>6</strong></span></span></li>
 							</ol>
 						</div>
-						<a href="resources/tutorial/quick-start-6.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-4.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-6.png" width="612" height="175"
-								alt="The tree with the chip shutters marked 12, green." />
+							<img src="resources/tutorial/quick-start-4.png" width="1236" height="684"
+								alt="The tree with the windows and the door. The door's two nodes are marked 11, and
+									the chip steel, green, is marked 12." />
 						</a>
 					</div>
 				</section>
@@ -489,15 +473,19 @@
 						<div>
 							<ol class="quick-steps" start="15">
 								<li><span class="quick-number">15</span><span>Click <strong>Go to Calculations
-									&rarr;</strong> in the bottom bar, then the box <code>glazing</code>.</span></li>
-								<li><span class="quick-number">16</span><span>In the row <code>replace_triple</code>,
-									type <code>52000</code> and <code>3900</code>.</span></li>
+									&rarr;</strong> in the bottom bar. The graph has a box for each node with a
+									label. Click the box <code>glazing</code>, under <code>architectural_elements =
+									windows</code>: on its name, not its menu.</span></li>
+								<li><span class="quick-number">16</span><span>The editor panel on the right now has a
+									row per option. In the row <code>replace_triple</code>, type <code>52000</code>
+									under <strong>price</strong> and <code>3900</code> under
+									<strong>co2</strong>.</span></li>
 							</ol>
 							<p class="quick-note">These numbers are made up.</p>
 						</div>
-						<a href="resources/tutorial/quick-start-7.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-5.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-7.png" width="1228" height="467"
+							<img src="resources/tutorial/quick-start-5.png" width="1236" height="684"
 								alt="The Calculations tab. The box glazing is marked 15, and the row replace_triple in
 									the editor panel is marked 16." />
 						</a>
@@ -506,107 +494,102 @@
 						<div>
 							<ol class="quick-steps" start="17">
 								<li><span class="quick-number">17</span><span>Click the box
-									<code>shading</code>.</span></li>
-								<li><span class="quick-number">18</span><span>Type <code>18000</code> and
-									<code>900</code> for <code>awnings</code>, and <code>30000</code> and
-									<code>1500</code> for <code>shutters</code>.</span></li>
-							</ol>
-						</div>
-						<a href="resources/tutorial/quick-start-8.png" target="_blank" rel="noopener"
-							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-8.png" width="1228" height="467"
-								alt="The box shading is marked 17, and its table of numbers is marked 18." />
-						</a>
-					</div>
-					<div class="quick-row">
-						<div>
-							<ol class="quick-steps" start="19">
-								<li><span class="quick-number">19</span><span>In the boxes, pick
-									<code>replace_triple</code> and <code>shutters</code>.</span></li>
+									<code>door_material</code>, the lowest one, under <code>architectural_elements =
+									exterior_doors</code>.</span></li>
+								<li><span class="quick-number">18</span><span>In its rows, type <code>18000</code> and
+									<code>900</code> for <code>wood</code>, and <code>30000</code> and
+									<code>1500</code> for <code>steel</code>. <code>keep_current</code> stays empty:
+									keeping the door costs nothing.</span></li>
+								<li><span class="quick-number">19</span><span>A box's menu sets the option the graph
+									shows. In the box <code>glazing</code>, open the menu and pick
+									<code>replace_triple</code>; in the box <code>door_material</code>, pick
+									<code>steel</code>.</span></li>
 							</ol>
 							<p class="quick-result">cost <strong>82,000 DKK</strong></p>
 							<p class="quick-result">gwp <strong>5,400 kg CO&#8322;e</strong></p>
+							<p class="quick-note">cost and gwp add up the options on screen.</p>
 						</div>
-						<a href="resources/tutorial/quick-start-9.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-6.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-9.png" width="820" height="342"
-								alt="The two option pickers, the first marked 19, and the calculated values cost and
-									gwp with their new numbers." />
+							<img src="resources/tutorial/quick-start-6.png" width="1236" height="684"
+								alt="The box door_material is marked 17, its rows wood and steel 18, and the two menus,
+									set to replace_triple and steel, 19; the numbers of cost and gwp are framed." />
 						</a>
 					</div>
 					<div class="quick-row">
 						<div>
 							<ol class="quick-steps" start="20">
-								<li><span class="quick-number">20</span><span>Click <strong>Full scenario
+								<li><span class="quick-number">20</span><span>Under <strong>Explore the scenario
+									space</strong>, below the graph, click <strong>Full scenario
 									space</strong>.</span></li>
 							</ol>
 							<p class="quick-note">The report compares all 6 renovations.</p>
 							<p class="quick-result">Mean Cost <strong>42,000 DKK</strong></p>
 							<p class="quick-result">Mean GWP <strong>2,750 kg CO&#8322;e</strong></p>
 						</div>
-						<a href="resources/tutorial/quick-start-10.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-7.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-10.png" width="872" height="492"
+							<img src="resources/tutorial/quick-start-7.png" width="1236" height="490"
 								alt="The report. Full scenario space is marked 20, and the means on the two KPI cards
 									are framed." />
-						</a>
-					</div>
-					<div class="quick-row">
-						<div>
-							<ol class="quick-steps" start="21">
-								<li><span class="quick-number">21</span><span>Click the <strong>Action tree</strong>
-									tab. The bottom bar now shows the KPIs too.</span></li>
-							</ol>
-						</div>
-						<a href="resources/tutorial/quick-start-11.png" target="_blank" rel="noopener"
-							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-11.png" width="1228" height="108"
-								alt="The bottom bar, with Exact mean, Cost and GWP marked 21." />
 						</a>
 					</div>
 				</section>
 				<section>
 					<div class="tutorial-section-head">
 						<h3>Keep your work</h3>
+						<span class="tutorial-where">Calculations tab</span>
+					</div>
+					<div class="quick-row">
+						<div>
+							<ol class="quick-steps" start="21">
+								<li><span class="quick-number">21</span><span>Still on the Calculations tab, scroll back
+									up and click <strong>Version: Initial version &middot; unsaved</strong> at the top
+									right.</span></li>
+								<li><span class="quick-number">22</span><span>Click <strong>Save as new version</strong>
+									and type a name. The comment can stay empty.</span></li>
+								<li><span class="quick-number">23</span><span>Click <strong>Export file</strong> and
+									save the file. It is the same file as <strong>Export file</strong> on the Action
+									tree tab: the tree, its versions and profiles, and these numbers, all in
+									one.</span></li>
+							</ol>
+							<p class="quick-note">Only a file keeps your work after you close the page.</p>
+						</div>
+						<a href="resources/tutorial/quick-start-8.png" target="_blank" rel="noopener"
+							title="Open the image at full size">
+							<img src="resources/tutorial/quick-start-8.png" width="1236" height="684"
+								alt="The Calculations tab with the version history open. The Version pill is marked
+									21, Save as new version 22, and Export file 23." />
+						</a>
+					</div>
+				</section>
+				<section>
+					<div class="tutorial-section-head">
+						<h3>Back to the tree</h3>
 						<span class="tutorial-where">Action tree tab</span>
 					</div>
 					<div class="quick-row">
 						<div>
-							<ol class="quick-steps" start="22">
-								<li><span class="quick-number">22</span><span>Click
-									<strong>Version: Initial version &middot; unsaved</strong>.</span></li>
-								<li><span class="quick-number">23</span><span>Click <strong>Save as new version</strong>
-									and type a name. The comment can stay empty.</span></li>
-							</ol>
-							<p class="quick-note">The version is now saved in this page.</p>
-						</div>
-						<a href="resources/tutorial/quick-start-12.png" target="_blank" rel="noopener"
-							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-12.png" width="524" height="509"
-								alt="The version history. The Version pill is marked 22 and Save as new version is
-									marked 23." />
-						</a>
-					</div>
-					<div class="quick-row">
-						<div>
 							<ol class="quick-steps" start="24">
-								<li><span class="quick-number">24</span><span>Click <strong>Export file</strong> and
-									save the file. Only a file keeps your work after you close the page.</span></li>
+								<li><span class="quick-number">24</span><span>Click the <strong>Action tree</strong>
+									tab. The bottom bar now shows the KPIs too, as the exact mean over all 6
+									renovations.</span></li>
 								<li><span class="quick-number">25</span><span>Click <strong>Load example tree</strong>,
 									then <strong>OK</strong>, to explore a bigger tree.
 									<span class="quick-result">Scenario space size <strong>2,560</strong></span>
 									</span></li>
 							</ol>
 						</div>
-						<a href="resources/tutorial/quick-start-13.png" target="_blank" rel="noopener"
+						<a href="resources/tutorial/quick-start-9.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/quick-start-13.png" width="818" height="72"
-								alt="The toolbar, with Export file marked 24 and Load example tree marked 25." />
+							<img src="resources/tutorial/quick-start-9.png" width="1236" height="684"
+								alt="The Action tree tab. Exact mean, Cost and GWP in the bottom bar are marked 24, and
+									Load example tree is marked 25." />
 						</a>
 					</div>
 					<p>
-						That's RENATA. Every detail is in the
-						<a id="quick-start-to-documentation" href="#tutorial">Documentation</a>.
+						That's RENATA. Every detail is in
+						<a id="quick-start-to-documentation" href="#tutorial">Help</a>.
 					</p>
 				</section>
 			</div>
@@ -615,10 +598,10 @@
 
 	<section id="tutorial" class="tab-panel tutorial-panel" aria-labelledby="tutorial-title" hidden>
 		<div class="tutorial-head">
-			<h2 id="tutorial-title">Documentation</h2>
+			<h2 id="tutorial-title">Help</h2>
 			<div class="tutorial-search">
-				<input id="tutorial-search" type="search" placeholder="Search the documentation"
-					aria-label="Search the documentation"
+				<input id="tutorial-search" type="search" placeholder="Search Help"
+					aria-label="Search Help"
 					title="Type a word to find it; Enter goes to the next match, Shift+Enter back" />
 				<span id="tutorial-search-count" class="tutorial-search-count" aria-live="polite"></span>
 			</div>
@@ -650,26 +633,30 @@
 					<p>
 						Renovating a building means choosing between a great many options.
 						<strong>RENATA</strong> (RENovation Action Tree Authoring) builds on the
-						<strong>Renovation Domain Model (NovaDM)</strong>, a formal modelling framework for supporting
-						renovation design and decision-making [<a href="#tutorial-ref-1">1</a>]. NovaDM defines six
-						core concepts (they are also in the <a href="#tutorial-glossary">Glossary</a>):
+						<strong>Renovation Domain Model (NovaDM)</strong>, a formal modelling framework for defining the
+						renovation actions of a project and exploring the scenarios they lead to
+						[<a href="#tutorial-ref-1">1</a>]. NovaDM defines six core concepts (they are also in the
+						<a href="#tutorial-glossary">Glossary</a>):
 					</p>
 					<ul>
-						<li><strong>Subject:</strong> a physical building element being targeted for intervention
-							(e.g. Facade, Roof, Windows).</li>
-						<li><strong>Approach:</strong> a renovation strategy applied to a given subject (e.g.
-							Maintain, Refurbish, Replace).</li>
-						<li><strong>Feature:</strong> a parameter of the subject being targeted (e.g. Insulation
-							Thickness, Glazing Type).</li>
+						<li><strong>Subject:</strong> the building element under renovation (e.g. windows, roof,
+							facade).</li>
+						<li><strong>Approach:</strong> the way the subject is renovated (e.g. add, repair, replace,
+							remove, refurbish, modify).</li>
+						<li><strong>Feature:</strong> a property of the subject that is renovated, together with the
+							value it gets (e.g. glazing: double, or frame material: wood).</li>
 					</ul>
 					<p>Collectively, subjects, approaches and features are <em>aspects</em> of an action.</p>
 					<ul>
-						<li><strong>Action:</strong> a particular renovation intervention with respect to a subject,
-							approach and feature, e.g. &ldquo;replacing (approach) the opening mechanism (feature)
+						<li><strong>Action:</strong> one way of renovating a subject: the subject, its approaches and
+							a set of feature values, e.g. &ldquo;replacing (approach) the opening mechanism (feature)
 							of a door (subject) with a hinged mechanism (feature value)&rdquo;.</li>
 						<li><strong>Alternative:</strong> a set of mutually exclusive actions for the same subject
 							(i.e. alternative design choices for a given subject).</li>
-						<li><strong>Scenario:</strong> a set of mutually consistent actions.</li>
+						<li><strong>Scenario:</strong> a complete renovation design, with at most one action for each
+							subject, e.g. one action for the windows and one for the roof. In RENATA, the subjects of a
+							full tree sit under an AND root node, so each of them is part of every scenario; leaving a
+							subject as it is is then one of its options, such as <code>keep_current</code>.</li>
 					</ul>
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/novadm-concepts.svg" target="_blank" rel="noopener"
@@ -734,8 +721,8 @@
 							or panel.</li>
 						<li><strong>More on screen:</strong> Ctrl and minus makes the whole page smaller, Ctrl and
 							plus larger, and Ctrl+0 resets it.</li>
-						<li><strong>Search:</strong> type in <strong>Search the documentation</strong> at the top
-							of this page, or press Ctrl+F to use the browser's own search.</li>
+						<li><strong>Search:</strong> type in <strong>Search Help</strong> at the top of this page,
+							or press Ctrl+F to use the browser's own search.</li>
 						<li><strong>Save often:</strong> nothing is saved by itself, so use <strong>Export
 							file</strong> before closing or reloading the page. If you forget, the browser asks
 							before it leaves the page.</li>
@@ -747,7 +734,7 @@
 					<h3>Glossary</h3>
 					<dl class="tutorial-glossary">
 						<dt>Action</dt>
-						<dd>A particular renovation intervention with respect to a subject, approach and feature,
+						<dd>One way of renovating a subject: the subject, its approaches and a set of feature values,
 							e.g. &ldquo;replacing (approach) the opening mechanism (feature) of a door (subject)
 							with a hinged mechanism (feature value)&rdquo;.</dd>
 						<dt>Action tree</dt>
@@ -759,8 +746,8 @@
 						<dt>AND node (+)</dt>
 						<dd>A node whose children are all part of the scenario.</dd>
 						<dt>Approach</dt>
-						<dd>A renovation strategy applied to a given subject (e.g. Maintain, Refurbish,
-							Replace).</dd>
+						<dd>The way the subject is renovated (e.g. add, repair, replace, remove, refurbish,
+							modify).</dd>
 						<dt>Aspect</dt>
 						<dd>Subjects, approaches and features, collectively: the aspects of an action.</dd>
 						<dt>Attribute</dt>
@@ -772,8 +759,9 @@
 						<dt>Constant</dt>
 						<dd>A calculated value whose formula is a single number, such as an area.</dd>
 						<dt>Feature</dt>
-						<dd>A parameter of the subject being targeted (e.g. Insulation Thickness, Glazing Type).
-							In RENATA, a Feature node has a choice of options.</dd>
+						<dd>A property of the subject that is renovated, together with the value it gets (e.g.
+							glazing: double, or frame material: wood). In RENATA, a Feature node has a choice of
+							options.</dd>
 						<dt>KPI</dt>
 						<dd>Key performance indicator: a calculated value used to compare scenarios, such as
 							Cost or GWP (global warming potential, in CO&#8322; equivalents).</dd>
@@ -794,12 +782,13 @@
 						<dt>Sample</dt>
 						<dd>Scenarios picked at random, every scenario equally likely, to estimate the KPIs.</dd>
 						<dt>Scenario</dt>
-						<dd>A set of mutually consistent actions.</dd>
+						<dd>A complete renovation design, with at most one action for each subject. In RENATA, every
+							subject under the AND root node is part of every scenario, so leaving a subject as it is is
+							one of its options, such as <code>keep_current</code>.</dd>
 						<dt>Scenario space</dt>
 						<dd>All possible scenarios; its size is shown in the bottom bar.</dd>
 						<dt>Subject</dt>
-						<dd>A physical building element being targeted for intervention (e.g. Facade, Roof,
-							Windows).</dd>
+						<dd>The building element under renovation (e.g. windows, roof, facade).</dd>
 						<dt>Version</dt>
 						<dd>A saved snapshot of the tree, its profiles and its numbers.</dd>
 						<dt>XOR node (&minus;)</dt>
@@ -829,18 +818,19 @@
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/action-tree-tab.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/action-tree-tab.png" width="1216" height="846"
+							<img src="resources/tutorial/action-tree-tab.png" width="1216" height="826"
 								alt="The Action tree tab: the example tree as an indented list, one node per line, with
-									windows_glazing selected and shown in the editor panel on the right." />
+									windows_glazing selected; the editor panel on the right has the add buttons at its
+									top and windows_glazing's fields below." />
 						</a>
 						<figcaption><strong>Figure 2:</strong> The Action tree tab with the example in the List
-							layout. The selected node, <code>windows_glazing</code>, has a blue frame, and the editor
-							panel on the right shows it.</figcaption>
+							layout. The selected node, <code>windows_glazing</code>, has a blue frame. The editor
+							panel on the right adds nodes at its top and shows the selected node below.</figcaption>
 					</figure>
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/diagram-layout.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/diagram-layout.png" width="928" height="658"
+							<img src="resources/tutorial/diagram-layout.png" width="968" height="704"
 								alt="The facade's part of the example in the Diagram layout: an AND root node, the
 									Subject node facade below it, and its children joined by lines." />
 						</a>
@@ -887,8 +877,9 @@
 						<ol>
 							<li>Next to <strong>Select the tree layout</strong>, click <strong>Diagram</strong>,
 								then <strong>List</strong> again.</li>
-							<li>Click the triangle in front of <code>Subject&nbsp;: structural_element = facade</code> to
-								fold it, and again to unfold it.</li>
+							<li>Click the triangle in front of
+								<code>Subject&nbsp;: structural_element = facade</code> to fold it, and again to unfold
+								it.</li>
 							<li>Find the XOR node under the facade. Its two children are Approaches, so each
 								scenario either replaces the brick facade or keeps it.</li>
 						</ol>
@@ -912,31 +903,33 @@
 							node for each in one go.</li>
 					</ol>
 					<p>
-						<strong>Generate tree</strong> opens a panel with a <strong>Subject list</strong> switch and
-						the renovation depth. The two subject lists are the <strong>Danish Energy Agency</strong>'s
-						renovation measures [<a href="#tutorial-ref-2">2</a>] and the 32 renovation alternatives of
-						the <strong>NovaDM</strong> paper [<a href="#tutorial-ref-3">3</a>, Tables 1 and 2].
-						For the NovaDM list, the depth, <strong>Minor</strong>, <strong>Moderate</strong> or
-						<strong>Deep</strong>, decides which subjects can be ticked: each depth also allows the
-						subjects of the depths before it, and Deep allows all of them. The Danish Energy Agency list
-						has one depth, <strong>Whole building</strong>, so you can tick any of its subjects.
+						<strong>Generate tree</strong> opens a panel with a <strong>Subject list</strong> switch. The
+						two subject lists are the <strong>Danish Energy Agency</strong>'s renovation measures
+						[<a href="#tutorial-ref-2">2</a>] and the 32 renovation alternatives of the
+						<strong>NovaDM</strong> paper [<a href="#tutorial-ref-3">3</a>, Tables 1 and 2]. Any
+						subject of the Danish Energy Agency list can be ticked. The NovaDM list adds a
+						<strong>Renovation depth</strong>: <strong>Minor</strong>, <strong>Moderate</strong> or
+						<strong>Deep</strong> decides which subjects can be ticked; each depth also allows the
+						subjects of the depths before it, and Deep allows all of them.
 						Under <strong>Other</strong>, type a Label and a Value, as for a custom subject in the editor
-						panel, and click <strong>Add</strong> to add a subject of your own; Other also lists the
-						custom subjects already in your document. <strong>Select all</strong> and
-						<strong>Clear</strong> tick or untick every subject the depth allows. The panel's own
-						<strong>Generate tree</strong> button replaces the tree with an AND root node holding one
-						Subject node per ticked subject; your profiles and versions stay, and you can undo it.
+						panel, and click <strong>Add</strong> to add a subject of your own. Other also lists every
+						Subject node of your document that isn't in the list in use, so a new tree can keep it.
+						<strong>Select all</strong> and <strong>Clear</strong> tick or untick every subject that can
+						be ticked. The panel's own <strong>Generate tree</strong> button replaces the tree with an
+						AND root node holding one Subject node per ticked subject; your profiles and versions stay,
+						and you can undo it.
 					</p>
 					<p>
 						<strong>Clear tree</strong> removes the whole tree with its versions and profiles, and the
-						Calculations tab starts over too. Load example tree, Clear tree and Import file ask first when you would lose work.
+						Calculations tab starts over too. Load example tree, Clear tree and Import file ask first
+						when you would lose work.
 					</p>
 					<div class="tutorial-try">
 						<h4>Try it</h4>
 						<ol>
 							<li>Click <strong>Generate tree</strong> at the right of the tree's toolbar.</li>
-							<li>Choose <strong>Moderate</strong>, tick three subjects and click the panel's
-								<strong>Generate tree</strong>.</li>
+							<li>Click <strong>NovaDM</strong>, choose <strong>Moderate</strong>, tick three subjects
+								and click the panel's <strong>Generate tree</strong>.</li>
 							<li>Click the undo button (&#8630;) in the toolbar to get the example back.</li>
 						</ol>
 					</div>
@@ -963,7 +956,9 @@
 						<span class="tutorial-where">Action tree tab</span>
 					</div>
 					<p>
-						Click a node to select it. The editor panel on the right then shows its
+						The editor panel on the right has two parts. At its top, <strong>Drag onto the
+						tree</strong>, <strong>Add a child</strong> and <strong>Add a parent</strong> add nodes.
+						Below, <strong>Edit the selected node</strong> shows the node you clicked: its
 						<strong>Kind</strong> (AND or XOR), its <strong>Class</strong>, its <strong>Label</strong>
 						and its <strong>Value / options</strong>. Separate several options with a semicolon:
 						<code>keep_current; replace</code>.
@@ -982,22 +977,22 @@
 						Value / options. Both menus end in a custom entry for your own label.
 					</p>
 					<ul>
-						<li><strong>Add a child:</strong> <strong>+ AND child</strong> or <strong>&minus; XOR
-							child</strong> in the editor panel, or drag AND node or XOR node from the editor
-							panel onto a node.</li>
-						<li><strong>Add a parent:</strong> <strong>+ AND parent</strong> or <strong>&minus; XOR
-							parent</strong> in the editor panel puts a new, empty node above the selected node.
-							The new node joins the selected node's siblings and must be the same kind, so only
-							one of the two buttons may be available.</li>
+						<li><strong>Add a child:</strong> under <strong>Add a child</strong>, <strong>+ AND</strong>
+							or <strong>&minus; XOR</strong> adds one below the selected node. You can also drag
+							<strong>AND node</strong> or <strong>XOR node</strong> onto a node.</li>
+						<li><strong>Add a parent:</strong> under <strong>Add a parent</strong>, <strong>+ AND</strong>
+							or <strong>&minus; XOR</strong> puts a new, empty node above the selected node. The new
+							node joins the selected node's siblings and must be the same kind, so only one of the
+							two buttons may be available.</li>
 						<li><strong>Move a node:</strong> drag it onto its new parent; it becomes that node's last
 							child. Dropped on an empty part of the tree area, it goes to the end of the top level. A
 							short red flash means the move isn't allowed, for example an AND among XOR
 							siblings.</li>
 						<li><strong>Delete a node:</strong> click the red trash icon on the selected node, or the
 							delete button in the editor panel. Its children go with it.</li>
-						<li><strong>Rename:</strong> when you change a label or an option, its numbers in the
-							Calculations tab move with it, and in most cases so do the formulas that use the label
-							(<a href="#tutorial-formulas">Formulas</a>).</li>
+						<li><strong>Rename:</strong> when you change a label or an option, by typing or from a menu,
+							its numbers in the Calculations tab move with it, and in most cases so do the formulas
+							that use the label (<a href="#tutorial-formulas">Formulas</a>).</li>
 						<li><strong>Undo and redo:</strong> the arrow buttons (&#8630; &#8631;) in the toolbar, or
 							Ctrl+Z and Ctrl+Y. They cover every change: the tree, profiles, versions and the
 							numbers, up to 100 steps.</li>
@@ -1055,7 +1050,7 @@
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/profile-marks.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/profile-marks.png" width="600" height="584"
+							<img src="resources/tutorial/profile-marks.png" width="574" height="573"
 								alt="The example tree with the Energy upgrade profile: the dot of replace_brick_facade
 									and four option chips are green (always), and the chip replace of roof_replacement
 									is red and struck through (never)." />
@@ -1075,8 +1070,8 @@
 					</p>
 					<p>
 						Profiles belong to the <a href="#tutorial-versions">version</a> on screen and are kept in
-						it at once, without making it &ldquo;unsaved&rdquo;. The Calculations tab uses the marks on screen as
-						well and shows them, but marks are set on the Action tree tab only.
+						it at once, without making it &ldquo;unsaved&rdquo;. The Calculations tab uses the marks on
+						screen as well and shows them, but marks are set on the Action tree tab only.
 					</p>
 					<div class="tutorial-try">
 						<h4>Try it</h4>
@@ -1112,14 +1107,15 @@
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/version-history.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/version-history.png" width="486" height="445"
+							<img src="resources/tutorial/version-history.png" width="487" height="466"
 								alt="The version history: Initial version with an arrow to Add windows, the version on
-									screen in blue; below, Initial version's details with Open, Restore, Merge and
-									Delete." />
+									screen in blue; below, Initial version's details, a note that the editor still shows
+									Add windows, and Open (in blue), Restore, Merge and Delete." />
 						</a>
 						<figcaption><strong>Figure 5:</strong> The version history of the example. &ldquo;Add
 							windows&rdquo;, in blue, is on screen; &ldquo;Initial version&rdquo; is selected, with
-							its details and buttons below.</figcaption>
+							its details below. Open is blue, as the editor still shows &ldquo;Add
+							windows&rdquo;.</figcaption>
 					</figure>
 					<ul>
 						<li><strong>Save as new version</strong> saves what is on screen as a new version
@@ -1127,7 +1123,9 @@
 						<li><strong>Update this version</strong> stores the changes in the current version. Once
 							other versions are based on it, its tree can't change any more (save a new version
 							instead), but its numbers still can;</li>
-						<li><strong>Open</strong> shows another version;</li>
+						<li><strong>Open</strong> shows another version. Clicking a version in the graph only
+							selects it, so Open turns blue and a note says which version the editor still
+							shows;</li>
 						<li><strong>Restore</strong> makes a new version with the contents of an older one;</li>
 						<li><strong>Merge</strong> brings the changes of the selected version into the current
 							one. It first shows what it would change. Where both versions changed the same thing
@@ -1143,8 +1141,8 @@
 						<ol>
 							<li>Click the <strong>Version: Add windows</strong> pill. The example has two
 								versions: &ldquo;Initial version&rdquo; and &ldquo;Add windows&rdquo;.</li>
-							<li>Click &ldquo;Initial version&rdquo; in the graph, then <strong>Open</strong>. The windows
-								are gone from the tree.</li>
+							<li>Click &ldquo;Initial version&rdquo; in the graph, then <strong>Open</strong>. The
+								windows are gone from the tree.</li>
 							<li>Click &ldquo;Add windows&rdquo;, then <strong>Open</strong> to get them back.</li>
 						</ol>
 					</div>
@@ -1157,7 +1155,8 @@
 					<p>
 						<strong>Export file</strong> saves the whole document as a <code>.json</code> file: every
 						version with its tree, profiles and numbers. <strong>Import file</strong> opens such a
-						file and replaces what is on screen. Both buttons are on both tabs. If the version on
+						file and replaces what is on screen. Both buttons are on both tabs and do the same: one
+						file holds the work of both tabs. If the version on
 						screen has unsaved changes, Export file asks first and stores them in that version. If that
 						version can't store them (<a href="#tutorial-versions">Versions</a>), it asks you to save a
 						new version first.
@@ -1214,7 +1213,7 @@
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/calculations-tab.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/calculations-tab.png" width="1216" height="844"
+							<img src="resources/tutorial/calculations-tab.png" width="1216" height="826"
 								alt="The Calculations tab: boxes with an option drop-down and their price and co2 on
 									the left, calculated values on the right with blue arrows into cost, and cost's
 									formula in the editor panel." />
@@ -1256,7 +1255,7 @@
 					<figure class="tutorial-figure">
 						<a href="resources/tutorial/report.png" target="_blank" rel="noopener"
 							title="Open the image at full size">
-							<img src="resources/tutorial/report.png" width="822" height="358"
+							<img src="resources/tutorial/report.png" width="770" height="305"
 								alt="Two KPI cards, Cost and GWP, each with its mean, min, median, max, standard
 									deviation and a bar chart of the values." />
 						</a>
@@ -1266,7 +1265,8 @@
 					<p>
 						Back on the Action tree tab, the bottom bar shows each KPI's mean over the sample:
 						<strong>Estimated</strong> after a random sample, <strong>Exact mean</strong> after the
-						full scenario space, and &ldquo;&ndash;&rdquo; before any sample. It follows every change to the tree.
+						full scenario space, and &ldquo;&ndash;&rdquo; before any sample. It follows every change to
+						the tree.
 						The numbers belong to the <a href="#tutorial-versions">version</a> on screen.
 					</p>
 					<div class="tutorial-try">
@@ -1358,12 +1358,14 @@ gwp (KPI, kg CO&#8322;e)     = total(co2) + brick_replacement_co2</pre>
 					</p>
 					<p>
 						A name that is neither a calculated value nor a label in the tree is not an error: it
-						counts as not chosen, and a grey note says &ldquo;Not in the tree: &hellip;&rdquo;. So the example's
+						counts as not chosen, and a grey note says &ldquo;Not in the tree: &hellip;&rdquo;. So the
+						example's
 						formulas keep working on any tree, but a misspelt label gives n/a without a red error. A
 						label you deleted from the tree also gives n/a, without the note, as its numbers are kept.
 					</p>
 					<h4>Errors</h4>
-					<p>An error shows in red, and the value, and every value that uses it, reads &ldquo;error&rdquo;:</p>
+					<p>An error shows in red, and the value, and every value that uses it, reads
+						&ldquo;error&rdquo;:</p>
 					<ul>
 						<li>a mistake in the writing, with its position in the formula;</li>
 						<li>a loop, such as <code>a</code> using <code>b</code> while <code>b</code> uses
@@ -1412,11 +1414,12 @@ primary = number | text | name [ "." name ]
 							<li>Now insulate the building: pick <code>add_insulation</code> for the facade, roof and
 								ground floor insulation, and <code>replace_triple</code> for the glazing.
 								<code>u_value</code> drops to 0.29 W/m&sup2;K.</li>
-							<li>Click <strong>30 scenarios</strong>: the U-value card shows values between those two.</li>
+							<li>Click <strong>30 scenarios</strong>: the U-value card shows values between those
+								two.</li>
 						</ol>
 						<p>
-							Feel free to extend this logic by adding more envelope elements, such as the outer doors: give
-							them an area and a U-value as calculated values, and add both to the formula of
+							Feel free to extend this logic by adding more envelope elements, such as the outer doors:
+							give them an area and a U-value as calculated values, and add both to the formula of
 							<code>u_value</code>. <strong>Load example</strong> takes you back to the usual example.
 						</p>
 					</div>
