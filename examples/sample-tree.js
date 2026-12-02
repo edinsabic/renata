@@ -2,9 +2,9 @@
  * The default example, opened on start and by "Load example tree".
  * Mirrors the CED "windows / outer_doors / facade / roof / ground_floor" example, with made-up numbers, two
  * profiles ("Low budget", "Energy upgrade") and two versions (Initial version, without the windows, and
- * Add windows, the one on screen). A whole document in the .json
- * format, the same as sample-tree.json, as a script global so it loads over file://. To change it, edit
- * sample-tree.json in the editor, export it, and paste the file after "NOVADM_SAMPLE_DOCUMENT = ".
+ * Add windows, the one on screen). A whole document in the .renata
+ * format, the same as sample-tree.renata, as a script global so it loads over file://. To change it, edit
+ * sample-tree.renata in the editor, export it, and paste the file after "NOVADM_SAMPLE_DOCUMENT = ".
  */
 var NOVADM_SAMPLE_DOCUMENT = {
 	"format": "novadm-action-tree",

@@ -1,7 +1,7 @@
 window.NovaDM = window.NovaDM || {};
 
 /**
- * App shell: top-level tab switching, the Quick start and the Documentation,
+ * App shell: top-level tab switching, the Quick start and Help,
  * the layout toggle, the zoom controls, and opening the example tree on start.
  * Runs last, after every other src/ module.
  */
@@ -50,7 +50,7 @@ window.NovaDM = window.NovaDM || {};
 		activateTab('calculations');
 	});
 
-	/* ---------- Quick start and Documentation ---------- */
+	/* ---------- Quick start and Help ---------- */
 
 	var tutorialText = document.getElementById('tutorial-text');
 	var contentsLinks = document.querySelectorAll('.tutorial-contents a');
@@ -112,7 +112,7 @@ window.NovaDM = window.NovaDM || {};
 		markLink(clickedLink);
 	});
 
-	/* ---------- Documentation search ---------- */
+	/* ---------- Help search ---------- */
 
 	var searchBox = document.getElementById('tutorial-search');
 	var searchCount = document.getElementById('tutorial-search-count');
