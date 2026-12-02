@@ -30,8 +30,8 @@ and Schultz & Kamari (2025) follows it, and so does any tree in the 2021
 paper's *normal form* (every edge joins an And and a Xor node). It stays
 by agreement with the supervisor.
 
-**Adding a parent** (`Model.addParent`, the "+ AND parent" / "− XOR
-parent" buttons in the editor panel) puts a new, empty node in the
+**Adding a parent** (`Model.addParent`, the "+ AND" / "− XOR" buttons
+under "Add a parent" in the editor panel) puts a new, empty node in the
 selected node's place, with the selected node as its only child. The new
 node joins the selected node's siblings, so by Rule 1 it takes their
 kind and only the matching button is enabled; a node without siblings
@@ -190,7 +190,15 @@ Calculations data through `NovaDM.CalculationsTab`, referenced lazily
   version with the contents of an older one, on top of the current one;
   both load its tree, profiles and numbers (the Calculations tab keeps
   its sample's size and seed and draws it again). Both ask first if there
-  are unsaved changes.
+  are unsaved changes. Selecting a version in the graph doesn't change
+  what the editor shows, so while another version than the current one
+  is selected, Open is the primary (blue) button, a note above the
+  buttons says "The editor still shows <current>. Click Open to switch
+  to this version.", and Open pulses twice (a fading blue ring) each
+  time another version is selected; redraws of the same selection don't
+  pulse again, and the pulse is left out when the system asks for
+  reduced motion. Blue, not green, because blue is the one colour for
+  things to click (see "Colours" in `CLAUDE.md`).
 - **Delete** removes a version other than the current one. Each version
   based on it is linked to the versions it was based on instead (keeping
   its comment and the order of its parents), so the remaining versions
@@ -291,6 +299,22 @@ Calculations data through `NovaDM.CalculationsTab`, referenced lazily
   (a field with a `data-typing-key` counts as one field). Loading the
   example, clearing the tree and importing a file also replace the
   Calculations data, in the same single step.
+- **Editor panel sections** (Action tree tab): the top of the panel
+  (`.palette`, static in `index.html`) is a grid of three columns,
+  "Drag onto the tree", "Add a child" and "Add a parent", with an AND
+  row and an XOR row: the AND/XOR node to drag, then "+ AND" / "− XOR"
+  buttons that add a child below or a parent above the selected node.
+  The column titles say child or parent, so the buttons don't. The
+  buttons are disabled while no node is selected or the sibling rule
+  doesn't allow that kind (`EditorForm.updateAddButtons`); the notes on
+  locked kinds sit under the grid. The node's kind is in the tooltip of
+  the AND/XOR node ("all its children are selected" / "one of its
+  children is selected"). Below, "Edit the selected node" holds Kind,
+  Class, the Subject/Approach/Feature menu, Label, Value / options,
+  Option constraints, and Delete at the bottom; Class stays right above
+  the menu it controls. The top stays put; the edit section scrolls.
+  The section titles share one style (`.palette-label`, `<h3>`). At the
+  narrowest page size (1,097 px) two column titles wrap onto two lines.
 - **Drag and drop** (`tree-interactions.js`): an AND or XOR node from the
   editor panel, or a node of the tree, dropped onto a node becomes that
   node's last child. Dropped on an empty part of the tree area, it
@@ -546,6 +570,10 @@ second line and the page scrolls a little. A short window shows fewer tree rows 
 at 1,280 × 600); the page doesn't tighten for it, and users zoom with
 Ctrl +/– to fit more. Check a layout change at these sizes.
 
+The tree toolbar (zoom, undo/redo, the file buttons, Generate tree) is
+set off from the tree by a thin line, like the source line at the
+bottom of the panel, in both tabs.
+
 ## Predefined subjects and Generate tree
 
 `subjects.js` holds lists of renovation subjects grouped by category.
@@ -580,20 +608,111 @@ file format is unchanged.
   saying which list it is from. One that is in neither list (e.g. from
   an older file) shows as a custom subject.
 - **Generate tree** (top right of the tree panel) – a checklist of all
-  subjects. Each subject names the shallowest renovation depth it belongs
-  to (`depth`: `minor`, `moderate`, `deep` or `whole`); depths are
-  cumulative, so choosing Moderate also allows the Minor subjects and
-  greys out the rest, as in PARADIS. Whole building allows everything.
-  Generate tree replaces the tree with an AND root node holding one AND
-  Subject node per checked subject. The root node keeps its id, profiles
-  and the version history are kept, and the new tree is an unsaved,
-  undoable change.
+  subjects. Only the NovaDM list has renovation depths (`depths` in
+  `subjects.js`): Minor, Moderate and Deep. Each of its subjects names
+  the shallowest depth it belongs to (`depth`: `minor`, `moderate` or
+  `deep`); depths are cumulative, so choosing Moderate also allows the
+  Minor subjects and greys out the rest, as in PARADIS, and Deep allows
+  everything. The Danish Energy Agency list has no depths (`depths: []`)
+  and its subjects no `depth`, so the panel shows no depth row for it
+  and every subject can be ticked. The depth goes back to Deep when the
+  list changes.
+- **Other** (below the categories, in both lists) – custom subjects, in
+  a collapsed section whose heading counts them ("Other  3 custom
+  subjects", or "add your own subjects" while there are none), like a version's changes in the version flyout. Its Label
+  and Value / options fields take the same free text as a custom
+  subject in the editor panel (several options separated by `;` or `,`);
+  Add (or Enter) adds the subject and ticks it. A label and value that
+  name a subject of the list in use tick that subject instead. The
+  section lists every Subject node of the document, with a label or a
+  value, that isn't in the list in use (`documentCustoms` in
+  `tree-generator.js`), found in the tree on screen and in every
+  version, plus the ones added in the panel; those added ones have a ×
+  to remove them until they are in the document. "Custom" means "not
+  in the checklist", not "in neither list": with the Danish Energy
+  Agency list in use, a NovaDM subject of the document is listed under
+  Other, so every Subject node of the document is either in the
+  checklist or under Other and a new tree can keep it. (The editor
+  panel's Subject menu shows such a node by its NovaDM name instead.)
+  A Subject node is read as Generate tree would write it: the label
+  trimmed, and a value written as text in a file (`"a; b"`, allowed in
+  the stored versions, which keep it as written) split into options
+  (`Model.parseValues`), so `facade ` and `facade` are one subject.
+  Custom subjects are not a separate part of the file: once generated,
+  they are Subject nodes of the tree and are saved with it, so they
+  come back under Other when the file is imported again. One added but
+  never generated is kept until the page is closed or another document
+  is opened. Custom subjects are shared by both lists, keep their ticks
+  when the list changes and are never greyed out by the depth.
+- **A new document** (Import, Load example, Clear tree, and the start)
+  resets the panel (`TreeGenerator.reset()`, called by `tree-io.js`): it
+  closes, and its ticks, depth, added subjects and Other's state start
+  over, as after a page refresh. The subject list in use stays, as it is
+  a setting.
+- Generate tree replaces the tree with an AND root node holding one AND
+  Subject node per checked subject, the list's subjects first and then
+  the custom ones. The root node keeps its id, profiles and the version
+  history are kept, and the new tree is an unsaved, undoable change.
 
-The depth of each subject is a first guess, inferred from PARADIS's
-four levels (Minor: exterior walls, windows, doors, balcony, solar
+The depth of each NovaDM subject is a first guess, inferred from
+PARADIS's levels (Minor: exterior walls, windows, doors, balcony, solar
 shading; Moderate: adds roof, floors, ceilings, interior walls and
-doors; Deep: adds HVAC, renewable energy, structure, sewage; Whole: the
+doors; Deep: adds HVAC, renewable energy, structure, sewage and the
 rest). Edit the `depth` fields in `subjects.js` to change it.
+
+## Predefined approaches and features
+
+An **approach** says how a subject is affected, so the Approach menu
+offers only NovaDM's six **approach types** (add, remove, refurbish,
+modify, repair, replace), in `aspects.js`.
+
+`aspects.js` also holds a catalogue of **features** taken from
+`examples/full-tree.json`: per subject (keyed by the Subject node's
+value, e.g. `windows`), the labels of its features, grouped by the
+full tree's Approach nodes. Only the labels are taken over, not the
+options, and the full tree's 91 placeholder features (`= none`) are
+left out. The catalogue holds only what a menu can offer: the 72
+features, in the 54 of the full tree's 142 Approach nodes that have
+any, of 12 subjects. The full tree's own Approach nodes are not offered
+as approaches: most of them name a part of the building (rain gutter,
+rafters, a structural column, a piece of furniture) or a specific
+measure (insulation from outside, air tightening) rather than one of
+the six types. They only name the groups of features. Names are the
+labels made readable: the subject's or group's prefix is dropped and
+`_` becomes a space (`flat_roof_rain_gutter` → "Rain gutter",
+`…_material` → "Material"). The NovaDM list's `roof` uses the full
+tree's Flat roof and Slope roof (`ALIASES`), so 11 of the list's 32
+subjects have features. Danish Energy Agency subjects aren't in the
+catalogue, except `exterior_doors`, whose value matches. The file
+format is unchanged: a picked approach or feature is a plain label.
+
+In the editor panel, an Approach or Feature node gets a menu like the
+Subject menu (the same `subject-menu` element and styles), with a line
+at its top saying what it offers. The menus look up the nearest Subject
+(and, for a Feature, Approach) node above the selected node, so they
+follow the tree:
+
+- **Approach** – the six types. A type gets the label
+  `<subject>_<type>` (`windows_replace`), or just the type (`replace`)
+  with no Subject node above, so approaches of different subjects keep
+  separate numbers in the Calculations tab. Any other label shows as
+  "Custom approach".
+- **Feature** – the subject's features grouped as in the full tree
+  (group › feature, e.g. Rain gutter › Material). The group of the
+  node's own feature is highlighted, and so is the group named by the
+  Approach node above when its label is one of the full tree's (e.g.
+  after importing `full-tree.json`). Any other label shows as "Custom
+  feature".
+- Picking an approach or feature sets only the node's label: its value
+  and options are left as they are, never filled in. Unlike a Subject
+  node, an Approach or Feature node always shows the Label and Value
+  fields, so the user types the options. "+ Custom approach" and
+  "+ Custom feature" put the cursor in Label.
+- Picking a subject, an approach or a feature moves the numbers like
+  typing the new label (see "Numbers follow a rename").
+- The menu button's text follows the Label and Value fields while
+  typing (`updatePickerText`), so typing `windows_replace` under a
+  Windows subject shows "Replace".
 
 ## Calculations tab
 
@@ -687,6 +806,13 @@ keystroke the data is rebuilt from that copy with the move applied
 (`Calculations.renameLabel` / `renameOptions`), so a name typed on the
 way ("roof" on the way to "roof_new") never moves anything for good, and
 the move is part of the field's one undo step.
+
+Picking from the Subject, Approach or Feature menu moves the numbers by
+the same rules (`renameFromMenu`), at once and in one undo step with the
+new label: the label's, and for a subject its option's (the old subject
+key to the new one, when the node had one option). A clash moves nothing
+and is named in an alert after the tree is redrawn, as a menu has no
+field to put a note under.
 
 A keystroke itself only stores the new label or options, so the letter
 shows at once. The rest (the numbers moving, the tree redrawn, the

@@ -799,6 +799,7 @@ main {
 .viewport-tree > .viewport-toolbar {
 	column-gap: 14px;
 	row-gap: 6px;
+	border-bottom: 1px solid var(--color-border-soft);
 }
 
 .toolbar-group {
@@ -1063,6 +1064,27 @@ main {
 	overflow-y: auto;
 }
 
+.vg-open-note {
+	margin: 0;
+	color: var(--color-ink);
+}
+
+.vg-open-pulse { animation: vg-open-pulse 0.9s ease-out 2; }
+
+@keyframes vg-open-pulse {
+	0% {
+		box-shadow: 0 0 0 0 var(--color-accent);
+	}
+
+	100% {
+		box-shadow: 0 0 0 8px transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vg-open-pulse { animation: none; }
+}
+
 .vg-tag {
 	padding: 1px 7px;
 	border-radius: var(--radius-sm);
@@ -1255,21 +1277,35 @@ main {
 }
 
 .palette-label {
-	margin-bottom: 2px;
+	margin: 0 0 2px;
 	color: var(--color-ink-muted);
 	font-size: 0.75rem;
+	font-weight: 400;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
+}
+
+.palette-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+	gap: 8px 6px;
+}
+
+.palette-grid .palette-label {
+	align-self: end;
+	margin: 0;
 }
 
 .palette-item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	min-width: 0;
 	padding: 8px 10px;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
 	background-color: var(--color-surface);
+	white-space: nowrap;
 	cursor: grab;
 	user-select: none;
 }
@@ -1278,11 +1314,14 @@ main {
 
 .palette-item.dragging { opacity: 0.4; }
 
-.palette-item .hint {
-	margin-left: auto;
-	color: var(--color-ink-muted);
-	font-size: 0.72rem;
+.palette-btn {
+	min-width: 0;
+	padding: 6px;
+	font-size: 0.85rem;
+	white-space: nowrap;
 }
+
+.palette-note { margin: 0; }
 
 .editor-form {
 	display: flex;
@@ -1550,6 +1589,71 @@ main {
 	cursor: not-allowed;
 }
 
+.gen-other {
+	padding-top: 10px;
+	border-top: 1px solid var(--color-border-soft);
+}
+
+.gen-other-summary {
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+.gen-other-summary .note { margin-left: 8px; }
+
+.gen-other-list {
+	margin-top: 8px;
+	columns: 2 200px;
+	column-gap: 24px;
+}
+
+.gen-other-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	break-inside: avoid;
+}
+
+.gen-other-item .gen-subject { min-width: 0; }
+
+.gen-other-item .gen-subject span { overflow-wrap: anywhere; }
+
+.gen-other-remove {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-sm);
+	background-color: transparent;
+	color: var(--color-ink-muted);
+	font-size: 1rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.gen-other-remove:hover {
+	background-color: var(--color-border-soft);
+	color: var(--color-danger);
+}
+
+.gen-other-add {
+	display: flex;
+	gap: 6px;
+	margin: 8px 0 4px;
+}
+
+.gen-other-add input {
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background-color: var(--color-surface);
+	color: var(--color-ink);
+	font-size: 0.85rem;
+}
+
 .gen-footer {
 	display: flex;
 	flex-shrink: 0;
@@ -1564,23 +1668,41 @@ main {
 /* ---------- Tree: badges, labels and chips ---------- */
 
 .node-badge {
-	display: flex;
+	--sign-length: 10px;
+	position: relative;
+	display: inline-block;
 	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
 	width: 22px;
 	height: 22px;
 	border: 2px solid currentColor;
 	border-radius: 50%;
 	background-color: var(--color-surface);
-	font-size: 13px;
-	font-weight: 700;
+}
+
+.node-badge::before,
+.node-badge.is-and::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: var(--sign-length);
+	height: 0;
+	border-top: 2px solid currentColor;
+	border-radius: 1px;
+	content: '';
+	transform: translate(-50%, -50%);
+}
+
+.node-badge.is-and::after {
+	width: 0;
+	height: var(--sign-length);
+	border-top: none;
+	border-left: 2px solid currentColor;
 }
 
 .tree-row .node-badge {
+	--sign-length: 8px;
 	width: 18px;
 	height: 18px;
-	font-size: 11px;
 }
 
 .node-badge.subject,

@@ -40,6 +40,7 @@ NovaDM.Popovers = (function (Model, History, VersionGraph, Render, EditorForm, U
 	var openFlyoutName = null;
 	var openedFrom = 'tree';
 	var selectedVersion = null;
+	var pulsedVersion = null;
 	var graph = null;
 	var graphView = null;
 	var notice = null;
@@ -260,7 +261,12 @@ NovaDM.Popovers = (function (Model, History, VersionGraph, Render, EditorForm, U
 			!canUpdate);
 	}
 
-	function actionsHtml(d) {
+	function openHintHtml(head) {
+		return '<p class="note vg-open-note">The editor still shows <strong>' + escapeHtml(head) + '</strong>.' +
+			' Click Open to switch to this version.</p>';
+	}
+
+	function actionsHtml(d, pulse) {
 		var head = History.getHead();
 		if (d.isHead) {
 			return buttonHtml('open', 'Open', 'Already open in the editor', true) +
@@ -271,7 +277,8 @@ NovaDM.Popovers = (function (Model, History, VersionGraph, Render, EditorForm, U
 		}
 		var p = History.mergePreview(d.id);
 		var count = p.canMerge ? p.count : 0;
-		return buttonHtml('open', 'Open', 'Switch the editor to this version', false) +
+		return buttonHtml('open', 'Open', 'Switch the editor to this version', false,
+			'primary' + (pulse ? ' vg-open-pulse' : '')) +
 			buttonHtml('restore', 'Restore',
 				'Make a new version with the contents of this one, on top of "' + head + '"', false) +
 			buttonHtml('merge', 'Merge' + (count ? ' (' + count + ')' : ''),
@@ -305,7 +312,10 @@ NovaDM.Popovers = (function (Model, History, VersionGraph, Render, EditorForm, U
 				}).join('') +
 				'</div>';
 		}
-		html += changesHtml(d) + '<div class="viewport-toolbar">' + actionsHtml(d) + '</div>';
+		var pulse = !d.isHead && pulsedVersion !== d.id;
+		pulsedVersion = d.id;
+		html += changesHtml(d) + (d.isHead ? '' : openHintHtml(History.getHead())) +
+			'<div class="viewport-toolbar">' + actionsHtml(d, pulse) + '</div>';
 		box.innerHTML = html;
 	}
 
