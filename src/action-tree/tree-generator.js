@@ -5,7 +5,7 @@ window.NovaDM = window.NovaDM || {};
  * renovation depth, and of the custom subjects under Other, that replaces the tree with one Subject node per
  * checked subject.
  */
-(function (Model, History, Render, EditorForm, Subjects, Util) {
+NovaDM.TreeGenerator = (function (Model, History, Render, EditorForm, Subjects, Util) {
 	'use strict';
 
 	var PANEL_GAP = 6;
@@ -24,12 +24,25 @@ window.NovaDM = window.NovaDM || {};
 	var checkedList = Subjects.getActiveList();
 	var checkedCustom = {};
 	var addedCustoms = [];
+	var customList = [];
 	var otherOpen = false;
 	var otherNote = '';
 
 	function deepestDepth() {
 		var depths = Subjects.depths();
-		return depths[depths.length - 1].key;
+		return depths.length > 0 ? depths[depths.length - 1].key : null;
+	}
+
+	function reset() {
+		depth = deepestDepth();
+		checked = {};
+		checkedList = Subjects.getActiveList();
+		checkedCustom = {};
+		addedCustoms = [];
+		customList = [];
+		otherOpen = false;
+		otherNote = '';
+		closePanel();
 	}
 
 	function eachSubject(visit) {
@@ -50,9 +63,35 @@ window.NovaDM = window.NovaDM || {};
 
 	/* ---------- Custom subjects ---------- */
 
+	function customSubject(label, values) {
+		return { id: 'custom/' + JSON.stringify([label, values]), label: label, value: values.slice() };
+	}
+
+	function inListInUse(label, values) {
+		var match = Subjects.find(label, values);
+		return !!match && match.listKey === Subjects.getActiveList();
+	}
+
+	/** Returns the Subject nodes of the tree on screen and of every version that aren't in the list in use. */
 	function documentCustoms() {
+		var found = [];
+		var seen = {};
 		var trees = [Model.treeSpecs()].concat(History.getState().snapshots.map(function (s) { return s.tree; }));
-		return Subjects.customSubjects(trees);
+		(function walk(nodes) {
+			nodes.forEach(function (n) {
+				var label = String(n.label || '').trim();
+				var values = Model.parseValues(n.value);
+				if (n.nodeClass === 'Subject' && (label !== '' || values.length > 0) && !inListInUse(label, values)) {
+					var subject = customSubject(label, values);
+					if (!seen[subject.id]) {
+						seen[subject.id] = true;
+						found.push(subject);
+					}
+				}
+				walk(n.children || []);
+			});
+		})([].concat.apply([], trees));
+		return found;
 	}
 
 	function customs() {
@@ -65,7 +104,7 @@ window.NovaDM = window.NovaDM || {};
 	}
 
 	function selectedCustoms() {
-		return customs().filter(function (s) { return checkedCustom[s.id]; });
+		return customList.filter(function (s) { return checkedCustom[s.id]; });
 	}
 
 	function customName(subject) {
@@ -78,18 +117,18 @@ window.NovaDM = window.NovaDM || {};
 		var label = body.querySelector('[data-gen-custom-input="label"]').value.trim();
 		var values = Model.parseValues(body.querySelector('[data-gen-custom-input="value"]').value);
 		otherNote = '';
-		var match = Subjects.find(label, values);
 		if (!label && values.length === 0) {
 			otherNote = 'Type a label, a value or both.';
-		} else if (match && match.listKey === Subjects.getActiveList()) {
+		} else if (inListInUse(label, values)) {
+			var match = Subjects.find(label, values);
 			checked[Subjects.subjectId(match.category, match.subject)] = true;
 			otherNote = match.category.name + ' › ' + match.subject.name + ' is in the list above' +
 				(Subjects.isInDepth(match.subject, depth)
 					? ', so it is now ticked.'
 					: ', at a deeper renovation depth.');
 		} else {
-			var subject = Subjects.customSubject(label, values);
-			var exists = customs().some(function (s) { return s.id === subject.id; });
+			var subject = customSubject(label, values);
+			var exists = customList.some(function (s) { return s.id === subject.id; });
 			if (!exists) addedCustoms.push(subject);
 			checkedCustom[subject.id] = true;
 		}
@@ -107,13 +146,16 @@ window.NovaDM = window.NovaDM || {};
 
 	function depthsHtml() {
 		var depths = Subjects.depths();
-		if (depths.length === 1) return '<span class="gen-depth-fixed">' + escapeHtml(depths[0].name) + '</span>';
-		return depths.map(function (d) {
-			return '<label class="gen-depth">' +
-				'<input type="radio" name="gen-depth" value="' + escapeHtml(d.key) + '"' +
-				(d.key === depth ? ' checked' : '') + ' /> ' + escapeHtml(d.name) +
-				'</label>';
-		}).join('');
+		if (depths.length === 0) return '';
+		return '<div class="gen-row" role="radiogroup" aria-label="Renovation depth">' +
+			'<span class="note">Renovation depth</span>' +
+			depths.map(function (d) {
+				return '<label class="gen-depth">' +
+					'<input type="radio" name="gen-depth" value="' + escapeHtml(d.key) + '"' +
+					(d.key === depth ? ' checked' : '') + ' /> ' + escapeHtml(d.name) +
+					'</label>';
+			}).join('') +
+			'</div>';
 	}
 
 	function checkboxHtml(attribute, id, name, enabled, isChecked) {
@@ -138,7 +180,7 @@ window.NovaDM = window.NovaDM || {};
 	}
 
 	function otherHtml() {
-		var list = customs();
+		var list = customList;
 		var items = list.map(function (subject) {
 			var remove = subject.isAdded
 				? '<button class="gen-other-remove" type="button" data-gen-remove-custom="' + escapeHtml(subject.id) +
@@ -172,11 +214,10 @@ window.NovaDM = window.NovaDM || {};
 			checkedList = Subjects.getActiveList();
 			depth = deepestDepth();
 		}
+		customList = customs();
 		body.innerHTML =
 			'<div class="gen-row">' + EditorForm.subjectListToggleHtml() + '</div>' +
-			'<div class="gen-row" role="radiogroup" aria-label="Renovation depth">' +
-			'<span class="note">Renovation depth</span>' + depthsHtml() +
-			'</div>' +
+			depthsHtml() +
 			'<div class="gen-categories">' + categoriesHtml() + '</div>' +
 			otherHtml() +
 			'<div class="note">Source: ' + escapeHtml(Subjects.listName()) + '</div>';
@@ -201,7 +242,7 @@ window.NovaDM = window.NovaDM || {};
 		eachSubject(function (id, subject) {
 			if (Subjects.isInDepth(subject, depth)) checked[id] = value;
 		});
-		customs().forEach(function (subject) { checkedCustom[subject.id] = value; });
+		customList.forEach(function (subject) { checkedCustom[subject.id] = value; });
 		renderBody();
 	}
 
@@ -302,4 +343,8 @@ window.NovaDM = window.NovaDM || {};
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape' && !panel.hidden) closePanel();
 	});
+
+	return {
+		reset: reset
+	};
 })(NovaDM.Model, NovaDM.History, NovaDM.Render, NovaDM.EditorForm, NovaDM.Subjects, NovaDM.Util);

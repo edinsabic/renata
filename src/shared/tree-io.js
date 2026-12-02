@@ -7,7 +7,7 @@ window.NovaDM = window.NovaDM || {};
  * version history (see parser.js and history.js). `download` also saves the
  * report's CSV file and PNG images.
  */
-NovaDM.TreeIO = (function (Model, History, Render, EditorForm, Popovers, CalculationsTab, Parser) {
+NovaDM.TreeIO = (function (Model, History, Render, EditorForm, TreeGenerator, Popovers, CalculationsTab, Parser) {
 	'use strict';
 
 	var FORMAT = Parser.TREE_FILE_FORMAT;
@@ -69,6 +69,7 @@ NovaDM.TreeIO = (function (Model, History, Render, EditorForm, Popovers, Calcula
 			CalculationsTab.reset();
 			History.reset();
 		}
+		TreeGenerator.reset();
 		refreshAll();
 		textInFile = documentText();
 	}
@@ -237,5 +238,5 @@ NovaDM.TreeIO = (function (Model, History, Render, EditorForm, Popovers, Calcula
 		loadExample: loadExample,
 		download: download
 	};
-})(NovaDM.Model, NovaDM.History, NovaDM.Render, NovaDM.EditorForm, NovaDM.Popovers, NovaDM.CalculationsTab,
-	NovaDM.Parser);
+})(NovaDM.Model, NovaDM.History, NovaDM.Render, NovaDM.EditorForm, NovaDM.TreeGenerator, NovaDM.Popovers,
+	NovaDM.CalculationsTab, NovaDM.Parser);

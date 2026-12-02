@@ -81,6 +81,16 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		return customNodeId === node.id || hasText(node) ? 'Custom feature' : 'Choose a feature';
 	}
 
+	function pickerText(node) {
+		if (isSubject(node)) return subjectPickerText(node);
+		return isApproach(node) ? approachPickerText(node) : featurePickerText(node);
+	}
+
+	function updatePickerText(node) {
+		var text = formHost.querySelector('.subject-picker-text');
+		if (text && selectedNode() === node) text.textContent = pickerText(node);
+	}
+
 	function otherListNoteHtml(node) {
 		var match = Subjects.find(node.label, node.value);
 		if (!match || match.listKey === Subjects.getActiveList()) return '';
@@ -101,11 +111,9 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 	}
 
 	function pickerHtml(node) {
-		if (isSubject(node)) {
-			return pickerFieldHtml('f-subject', 'Subject', subjectPickerText(node), otherListNoteHtml(node));
-		}
-		if (isApproach(node)) return pickerFieldHtml('f-approach', 'Approach', approachPickerText(node), '');
-		if (isFeature(node)) return pickerFieldHtml('f-feature', 'Feature', featurePickerText(node), '');
+		if (isSubject(node)) return pickerFieldHtml('f-subject', 'Subject', pickerText(node), otherListNoteHtml(node));
+		if (isApproach(node)) return pickerFieldHtml('f-approach', 'Approach', pickerText(node), '');
+		if (isFeature(node)) return pickerFieldHtml('f-feature', 'Feature', pickerText(node), '');
 		return '';
 	}
 
@@ -218,6 +226,7 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 				editSoon(function () {
 					followLabel(node);
 					Render.renderTree();
+					updatePickerText(node);
 				});
 			});
 			on('f-label', 'keydown', flushEditOnTab);
@@ -229,6 +238,7 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 					followOptions(node);
 					Render.renderTree();
 					renderValueChips(node);
+					updatePickerText(node);
 				});
 			});
 			on('f-value', 'keydown', flushEditOnTab);
@@ -258,17 +268,31 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		return found;
 	}
 
-	function applyRename(result) {
-		NovaDM.CalculationsTab.setState(result.data);
-		var skipped = result.skipped || [];
-		var note = document.getElementById('f-rename-note');
-		note.hidden = result.blocked.length === 0 && skipped.length === 0;
-		note.textContent = result.blocked.map(function (b) {
+	function renameNoteText(blocked, skipped, from) {
+		return blocked.map(function (b) {
 			return b.to + ' already has a different ' + b.attribute + (b.option ? ' for ' + b.option : '') +
 				', so the numbers of ' + b.from + ' stay where they are.';
 		}).concat(skipped.length ? ['The formula' + (skipped.length === 1 ? ' of ' : 's of ') + skipped.join(', ') +
 			' can\'t be read because of an error, so ' + (skipped.length === 1 ? 'it' : 'they') + ' still use' +
-			(skipped.length === 1 ? 's ' : ' ') + rename.label + '.'] : []).join(' ');
+			(skipped.length === 1 ? 's ' : ' ') + from + '.'] : []).join(' ');
+	}
+
+	function applyRename(result) {
+		NovaDM.CalculationsTab.setState(result.data);
+		var note = document.getElementById('f-rename-note');
+		note.textContent = renameNoteText(result.blocked, result.skipped || [], rename.label);
+		note.hidden = note.textContent === '';
+	}
+
+	function optionRenames(node, before) {
+		var after = node.value;
+		var renames = before.length !== after.length ? [] : before.map(function (from, i) {
+			return { from: from, to: after[i] };
+		}).filter(function (r) {
+			return r.from !== r.to && after.indexOf(r.from) === -1 && before.indexOf(r.to) === -1;
+		});
+		renames.forEach(function (r) { r.keep = usedElsewhere(node, node.label, r.from); });
+		return renames;
 	}
 
 	function followLabel(node) {
@@ -279,15 +303,20 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 
 	function followOptions(node) {
 		if (!rename || rename.nodeId !== node.id) return;
-		var before = rename.values;
-		var after = node.value;
-		var renames = before.length !== after.length ? [] : before.map(function (from, i) {
-			return { from: from, to: after[i] };
-		}).filter(function (r) {
-			return r.from !== r.to && after.indexOf(r.from) === -1 && before.indexOf(r.to) === -1;
-		});
-		renames.forEach(function (r) { r.keep = usedElsewhere(node, node.label, r.from); });
-		applyRename(Calculations.renameOptions(rename.data, node.label, renames));
+		applyRename(Calculations.renameOptions(rename.data, node.label, optionRenames(node, rename.values)));
+	}
+
+	function renameFromMenu(node, label, values) {
+		var tab = NovaDM.CalculationsTab;
+		var from = node.label;
+		var before = node.value;
+		node.label = label;
+		node.value = values;
+		if (!tab) return '';
+		var byLabel = Calculations.renameLabel(tab.getState(), from, label, usedElsewhere(node, from));
+		var byOptions = Calculations.renameOptions(byLabel.data, label, optionRenames(node, before));
+		tab.setState(byOptions.data);
+		return renameNoteText(byLabel.blocked.concat(byOptions.blocked), byLabel.skipped, from);
 	}
 
 	function hideRenameNote() {
@@ -446,18 +475,12 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 
 	function featureMenuHtml(node) {
 		var approach = nearestAbove(node, 'Approach');
-		var found = approach ? Aspects.findApproach(approach.label) : null;
-		if (found) {
-			var features = featureItemsHtml(found.approach.features, node);
-			return menuListHtml(menuNoteHtml((features ? 'Features of ' : 'No predefined features for ') +
-				found.approach.name), features, '+ Custom feature');
-		}
 		var entries = Aspects.subjectsFor(subjectValueAbove(node));
 		var items = '';
 		entries.forEach(function (subject) {
 			subject.approaches.forEach(function (a) {
-				if (a.features.length === 0) return;
-				var isCurrent = a.features.some(function (f) { return f.label === node.label; });
+				var isCurrent = (!!approach && approach.label === a.label) ||
+					a.features.some(function (f) { return f.label === node.label; });
 				var name = entries.length > 1 ? subject.name + ': ' + a.name : a.name;
 				items += menuCategoryHtml('features-' + a.label, name, featureItemsHtml(a.features, node), isCurrent);
 			});
@@ -524,28 +547,27 @@ NovaDM.EditorForm = (function (Model, History, Render, Calculations, Util, Subje
 		placeSubmenu(item);
 	}
 
+	function choose(node, label, values) {
+		var note = renameFromMenu(node, label, values);
+		customNodeId = null;
+		Render.renderTree();
+		renderEditorForm();
+		if (note) alert(note);
+	}
+
 	function chooseSubject(id) {
 		var node = selectedNode();
 		if (!node) return;
 		Subjects.categories().forEach(function (category) {
 			category.subjects.forEach(function (subject) {
-				if (Subjects.subjectId(category, subject) !== id) return;
-				node.label = category.key;
-				node.value = [subject.key];
+				if (Subjects.subjectId(category, subject) === id) choose(node, category.key, [subject.key]);
 			});
 		});
-		customNodeId = null;
-		Render.renderTree();
-		renderEditorForm();
 	}
 
 	function chooseLabel(label) {
 		var node = selectedNode();
-		if (!node) return;
-		node.label = label;
-		customNodeId = null;
-		Render.renderTree();
-		renderEditorForm();
+		if (node) choose(node, label, node.value);
 	}
 
 	function chooseApproachType(typeKey) {

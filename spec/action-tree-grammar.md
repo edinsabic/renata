@@ -608,15 +608,15 @@ file format is unchanged.
   saying which list it is from. One that is in neither list (e.g. from
   an older file) shows as a custom subject.
 - **Generate tree** (top right of the tree panel) – a checklist of all
-  subjects. Each list has its own renovation depths (`depths` in
-  `subjects.js`). The NovaDM list has Minor, Moderate and Deep: each
-  subject names the shallowest depth it belongs to (`depth`: `minor`,
-  `moderate` or `deep`); depths are cumulative, so choosing Moderate
-  also allows the Minor subjects and greys out the rest, as in PARADIS,
-  and Deep allows everything. The Danish Energy Agency list has a single
-  depth, "Whole building (fully customisable)", shown as text instead of
-  a choice: its subjects have no `depth`, and all of them can be ticked.
-  The depth goes back to the list's deepest one when the list changes.
+  subjects. Only the NovaDM list has renovation depths (`depths` in
+  `subjects.js`): Minor, Moderate and Deep. Each of its subjects names
+  the shallowest depth it belongs to (`depth`: `minor`, `moderate` or
+  `deep`); depths are cumulative, so choosing Moderate also allows the
+  Minor subjects and greys out the rest, as in PARADIS, and Deep allows
+  everything. The Danish Energy Agency list has no depths (`depths: []`)
+  and its subjects no `depth`, so the panel shows no depth row for it
+  and every subject can be ticked. The depth goes back to Deep when the
+  list changes.
 - **Other** (below the categories, in both lists) – custom subjects, in
   a collapsed section whose heading counts them ("Other  3 custom
   subjects", or "add your own subjects" while there are none), like a version's changes in the version flyout. Its Label
@@ -624,16 +624,31 @@ file format is unchanged.
   subject in the editor panel (several options separated by `;` or `,`);
   Add (or Enter) adds the subject and ticks it. A label and value that
   name a subject of the list in use tick that subject instead. The
-  section lists every custom subject of the document (a Subject node,
-  with a label or a value, that is in neither list) found in the tree
-  on screen and in every version (`Subjects.customSubjects`), plus the
-  ones added in the panel; those added ones have a × to remove them
-  until they are in the document. Custom subjects are not a separate
-  part of the file: once generated, they are Subject nodes of the tree
-  and are saved with it, so they come back under Other when the file is
-  imported again. One added but never generated is kept only until the
-  page is closed. Custom subjects are shared by both lists, keep their
-  ticks when the list changes and are never greyed out by the depth.
+  section lists every Subject node of the document, with a label or a
+  value, that isn't in the list in use (`documentCustoms` in
+  `tree-generator.js`), found in the tree on screen and in every
+  version, plus the ones added in the panel; those added ones have a ×
+  to remove them until they are in the document. "Custom" means "not
+  in the checklist", not "in neither list": with the Danish Energy
+  Agency list in use, a NovaDM subject of the document is listed under
+  Other, so every Subject node of the document is either in the
+  checklist or under Other and a new tree can keep it. (The editor
+  panel's Subject menu shows such a node by its NovaDM name instead.)
+  A Subject node is read as Generate tree would write it: the label
+  trimmed, and a value written as text in a file (`"a; b"`, allowed in
+  the stored versions, which keep it as written) split into options
+  (`Model.parseValues`), so `facade ` and `facade` are one subject.
+  Custom subjects are not a separate part of the file: once generated,
+  they are Subject nodes of the tree and are saved with it, so they
+  come back under Other when the file is imported again. One added but
+  never generated is kept until the page is closed or another document
+  is opened. Custom subjects are shared by both lists, keep their ticks
+  when the list changes and are never greyed out by the depth.
+- **A new document** (Import, Load example, Clear tree, and the start)
+  resets the panel (`TreeGenerator.reset()`, called by `tree-io.js`): it
+  closes, and its ticks, depth, added subjects and Other's state start
+  over, as after a page refresh. The subject list in use stays, as it is
+  a setting.
 - Generate tree replaces the tree with an AND root node holding one AND
   Subject node per checked subject, the list's subjects first and then
   the custom ones. The root node keeps its id, profiles and the version
@@ -653,22 +668,23 @@ modify, repair, replace), in `aspects.js`.
 
 `aspects.js` also holds a catalogue of **features** taken from
 `examples/full-tree.json`: per subject (keyed by the Subject node's
-value, e.g. `windows`), the labels of its 72 features, grouped by the
+value, e.g. `windows`), the labels of its features, grouped by the
 full tree's Approach nodes. Only the labels are taken over, not the
 options, and the full tree's 91 placeholder features (`= none`) are
-left out. The full tree's own Approach nodes are not offered as
-approaches: most of them (104 of 142) name a part of the building
-(rain gutter, rafters, a structural column, a piece of furniture) or a
-specific measure (insulation from outside, air tightening) rather than
-one of the six types. They only name the groups of features. Names are
-the labels made readable: the subject's or group's prefix is dropped and
+left out. The catalogue holds only what a menu can offer: the 72
+features, in the 54 of the full tree's 142 Approach nodes that have
+any, of 12 subjects. The full tree's own Approach nodes are not offered
+as approaches: most of them name a part of the building (rain gutter,
+rafters, a structural column, a piece of furniture) or a specific
+measure (insulation from outside, air tightening) rather than one of
+the six types. They only name the groups of features. Names are the
+labels made readable: the subject's or group's prefix is dropped and
 `_` becomes a space (`flat_roof_rain_gutter` → "Rain gutter",
-`…_material` → "Material"). A few NovaDM-list subjects use the full
-tree's subjects under another name (`ALIASES`: `roof` → Flat roof and
-Slope roof; the HVAC and renewable energy subjects → `HVAC_systems` and
-`renewable_energy_sources_RES`). Danish Energy Agency subjects aren't
-in the catalogue, except `exterior_doors`, whose value matches. The
-file format is unchanged: a picked approach or feature is a plain label.
+`…_material` → "Material"). The NovaDM list's `roof` uses the full
+tree's Flat roof and Slope roof (`ALIASES`), so 11 of the list's 32
+subjects have features. Danish Energy Agency subjects aren't in the
+catalogue, except `exterior_doors`, whose value matches. The file
+format is unchanged: a picked approach or feature is a plain label.
 
 In the editor panel, an Approach or Feature node gets a menu like the
 Subject menu (the same `subject-menu` element and styles), with a line
@@ -682,17 +698,21 @@ follow the tree:
   separate numbers in the Calculations tab. Any other label shows as
   "Custom approach".
 - **Feature** – the subject's features grouped as in the full tree
-  (group › feature, e.g. Rain gutter › Material). Under an Approach node
-  whose label is one of the full tree's (e.g. after importing
-  `full-tree.json`), only that group's features. Any other label shows
-  as "Custom feature".
+  (group › feature, e.g. Rain gutter › Material). The group of the
+  node's own feature is highlighted, and so is the group named by the
+  Approach node above when its label is one of the full tree's (e.g.
+  after importing `full-tree.json`). Any other label shows as "Custom
+  feature".
 - Picking an approach or feature sets only the node's label: its value
   and options are left as they are, never filled in. Unlike a Subject
   node, an Approach or Feature node always shows the Label and Value
   fields, so the user types the options. "+ Custom approach" and
   "+ Custom feature" put the cursor in Label.
-- Picking an approach or feature moves no numbers, like picking a
-  subject (see "Numbers follow a rename").
+- Picking a subject, an approach or a feature moves the numbers like
+  typing the new label (see "Numbers follow a rename").
+- The menu button's text follows the Label and Value fields while
+  typing (`updatePickerText`), so typing `windows_replace` under a
+  Windows subject shows "Replace".
 
 ## Calculations tab
 
@@ -786,6 +806,13 @@ keystroke the data is rebuilt from that copy with the move applied
 (`Calculations.renameLabel` / `renameOptions`), so a name typed on the
 way ("roof" on the way to "roof_new") never moves anything for good, and
 the move is part of the field's one undo step.
+
+Picking from the Subject, Approach or Feature menu moves the numbers by
+the same rules (`renameFromMenu`), at once and in one undo step with the
+new label: the label's, and for a subject its option's (the old subject
+key to the new one, when the node had one option). A clash moves nothing
+and is named in an alert after the tree is redrawn, as a menu has no
+field to put a note under.
 
 A keystroke itself only stores the new label or options, so the letter
 shows at once. The rest (the numbers moving, the tree redrawn, the

@@ -1,8 +1,8 @@
 window.NovaDM = window.NovaDM || {};
 
 /**
- * Predefined renovation subjects grouped by category, with each list's renovation depths, and the custom
- * subjects (Subject nodes in no list) found in a document's trees.
+ * Predefined renovation subjects grouped by category, with each list's renovation depths, and the tree that
+ * Generate tree builds from them.
  */
 NovaDM.Subjects = (function () {
 	'use strict';
@@ -13,9 +13,7 @@ NovaDM.Subjects = (function () {
 		energyAgency: {
 			name: 'Danish Energy Agency (sparenergi.dk)',
 			shortName: 'Danish Energy Agency',
-			depths: [
-				{ key: 'whole', name: 'Whole building (fully customisable)' }
-			],
+			depths: [],
 			categories: [
 				{ key: 'roof_and_attic', name: 'Roof and attic', subjects: [
 					{ key: 'ceiling_to_ridge_insulation', name: 'Ceiling insulation up to ridge / sloping walls' },
@@ -147,7 +145,7 @@ NovaDM.Subjects = (function () {
 	}
 
 	function isInDepth(subject, depthKey) {
-		return depthIndex(subject.depth) <= depthIndex(depthKey);
+		return !subject.depth || depthIndex(subject.depth) <= depthIndex(depthKey);
 	}
 
 	function findInList(listKey, label, value) {
@@ -173,33 +171,6 @@ NovaDM.Subjects = (function () {
 			if (match) return match;
 		}
 		return null;
-	}
-
-	function customId(label, values) { return 'custom/' + JSON.stringify([label, values]); }
-
-	function customSubject(label, values) {
-		return { id: customId(label, values), label: label, value: values.slice() };
-	}
-
-	/** Returns the custom subjects (Subject nodes in no list) of the given trees of specs, each once. */
-	function customSubjects(trees) {
-		var found = [];
-		var seen = {};
-		(function walk(nodes) {
-			nodes.forEach(function (n) {
-				var values = Array.isArray(n.value) ? n.value : [];
-				var label = n.label || '';
-				if (n.nodeClass === 'Subject' && (label !== '' || values.length > 0) && !find(label, values)) {
-					var subject = customSubject(label, values);
-					if (!seen[subject.id]) {
-						seen[subject.id] = true;
-						found.push(subject);
-					}
-				}
-				walk(n.children || []);
-			});
-		})([].concat.apply([], trees));
-		return found;
 	}
 
 	/** Returns the specs of a tree with an AND root node holding one Subject node per id and custom subject. */
@@ -229,8 +200,6 @@ NovaDM.Subjects = (function () {
 		depths: depths,
 		isInDepth: isInDepth,
 		find: find,
-		customSubject: customSubject,
-		customSubjects: customSubjects,
 		treeSpecs: treeSpecs
 	};
 })();

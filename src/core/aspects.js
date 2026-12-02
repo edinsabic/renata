@@ -18,13 +18,7 @@ NovaDM.Aspects = (function () {
 	];
 
 	var ALIASES = {
-		roof: ['flat_roof', 'slope_roof'],
-		HVAC_systems_moderate: ['HVAC_systems'],
-		HVAC_systems_deep: ['HVAC_systems'],
-		HVAC_systems_NZEB: ['HVAC_systems'],
-		renewable_energy_sources_moderate: ['renewable_energy_sources_RES'],
-		renewable_energy_sources_deep: ['renewable_energy_sources_RES'],
-		renewable_energy_sources_NZEB: ['renewable_energy_sources_RES']
+		roof: ['flat_roof', 'slope_roof']
 	};
 
 	var CATALOGUE = [
@@ -32,7 +26,6 @@ NovaDM.Aspects = (function () {
 			{ label: 'exterior_walls_replacement_new_wall', features: [
 				'exterior_walls_replacement_new_wall_approach'
 			] },
-			{ label: 'exterior_walls_refurbish', features: [] },
 			{ label: 'exterior_walls_insulation_from_outside', features: [
 				'exterior_walls_insulation_from_outside_material',
 				'exterior_walls_insulation_from_outside_thickness'
@@ -65,7 +58,6 @@ NovaDM.Aspects = (function () {
 			{ label: 'interior_walls_replacement_new_wall', features: [
 				'interior_walls_replacement_new_wall_approach'
 			] },
-			{ label: 'interior_walls_refurbish', features: [] },
 			{ label: 'interior_walls_surface_screeding', features: [
 				'interior_walls_surface_screeding_material'
 			] },
@@ -99,7 +91,6 @@ NovaDM.Aspects = (function () {
 			{ label: 'flat_roof_replacement_new_roof', features: [
 				'flat_roof_replacement_new_roof_approach'
 			] },
-			{ label: 'flat_roof_refurbish', features: [] },
 			{ label: 'flat_roof_insulation_from_outside', features: [
 				'flat_roof_insulation_from_outside_material',
 				'flat_roof_insulation_from_outside_thickness'
@@ -125,7 +116,6 @@ NovaDM.Aspects = (function () {
 			{ label: 'slope_roof_replacement_new_roof', features: [
 				'slope_roof_replacement_new_roof_approach'
 			] },
-			{ label: 'slope_roof_refurbish', features: [] },
 			{ label: 'slope_roof_insulation_from_outside', features: [
 				'slope_roof_insulation_from_outside_material',
 				'slope_roof_insulation_from_outside_thickness'
@@ -230,132 +220,15 @@ NovaDM.Aspects = (function () {
 				'interior_doors_refurbish_part'
 			] }
 		] },
-		{ subject: 'HVAC_systems', approaches: [
-			{ label: 'HVAC_adaptive_heating_control_system', features: [] },
-			{ label: 'HVAC_DHW_circulation_losses', features: [] },
-			{ label: 'HVAC_exhaust_air_heat_pump', features: [] },
-			{ label: 'HVAC_geothermal_heat_pump', features: [] },
-			{ label: 'HVAC_individual_measuring_DHW', features: [] },
-			{ label: 'HVAC_sewage_heat_recovery', features: [] },
-			{ label: 'HVAC_ESX_ventilation', features: [] },
-			{ label: 'HVAC_solar_energy_with_thermal_storage', features: [] },
-			{ label: 'HVAC_water_saving_tap', features: [] }
-		] },
-		{ subject: 'renewable_energy_sources_RES', approaches: [
-			{ label: 'RES_ground_source_heat_pump', features: [] },
-			{ label: 'RES_solar_thermal_energy', features: [] },
-			{ label: 'RES_PV_panels', features: [] },
-			{ label: 'RES_heat_pipe_vacuum_pipe_collector', features: [] }
-		] },
-		{ subject: 'sewage', approaches: [
-			{ label: 'replace_sewage_instalations', features: [] },
-			{ label: 'refurbish_sewage_instalations', features: [] }
-		] },
-		{ subject: 'solar_shading', approaches: [
-			{ label: 'add_solar_shading', features: [] },
-			{ label: 'replace_solar_shading', features: [] },
-			{ label: 'refurbish_solar_shading', features: [] }
-		] },
-		{ subject: 'balcony', approaches: [
-			{ label: 'add_new_balcony', features: [] },
-			{ label: 'refurbish_existing_balcony', features: [] }
-		] },
-		{ subject: 'elevator', approaches: [
-			{ label: 'add_new_elevator', features: [] },
-			{ label: 'replace_existing_elevator', features: [] },
-			{ label: 'refurbish_existing_elevator', features: [] }
-		] },
-		{ subject: 'staircase', approaches: [
-			{ label: 'refurbish_existing_staircase', features: [] }
-		] },
-		{ subject: 'ramp', approaches: [
-			{ label: 'refurbish_existing_ramp', features: [] }
-		] },
-		{ subject: 'railing', approaches: [
-			{ label: 'add_new_railing', features: [] },
-			{ label: 'replace_existing_railing', features: [] },
-			{ label: 'refurbish_existing_railing', features: [] }
-		] },
-		{ subject: 'chimney', approaches: [
-			{ label: 'refurbish_existing_chimney', features: [] }
-		] },
-		{ subject: 'fireplace', approaches: [
-			{ label: 'add_new_fireplace', features: [] },
-			{ label: 'replace_existing_fireplace', features: [] },
-			{ label: 'refurbish_existing_fireplace', features: [] }
-		] },
-		{ subject: 'structural_components', approaches: [
-			{ label: 'structural_column', features: [] },
-			{ label: 'structural_primary_beams', features: [] },
-			{ label: 'structural_secondary_beams', features: [] },
-			{ label: 'structural_slabs', features: [] },
-			{ label: 'structural_shear_wall', features: [] },
-			{ label: 'structural_foundation', features: [] },
-			{ label: 'structural_structural_joints', features: [] },
-			{ label: 'structural_trusses', features: [] },
-			{ label: 'structural_concrete_reinforcement', features: [] }
-		] },
-		{ subject: 'electrical_equipment', approaches: [
-			{ label: 'electrical_cables', features: [] },
-			{ label: 'electrical_conduits', features: [] },
-			{ label: 'electrical_circuits', features: [] },
-			{ label: 'electrical_fixtures_in_the_building', features: [] },
-			{ label: 'electrical_fire_alarm_device', features: [] },
-			{ label: 'electrical_door_bell', features: [] }
-		] },
 		{ subject: 'sanitary_appliances', approaches: [
-			{ label: 'replacement_new_bathroom', features: [] },
 			{ label: 'refurbish_bathroom', features: [
 				'sanitary_appliances_urinal_and_toilet_type',
 				'sanitary_appliances_bath_tube_type'
 			] }
-		] },
-		{ subject: 'fixed_furniture_essential', approaches: [
-			{ label: 'furniture_essential_fixed_kitchen_island', features: [] },
-			{ label: 'furniture_essential_kitchen_cabinet', features: [] },
-			{ label: 'furniture_essential_kitchen_sink', features: [] },
-			{ label: 'furniture_essential_shelve', features: [] },
-			{ label: 'furniture_essential_mail_box', features: [] },
-			{ label: 'furniture_essential_wifi', features: [] }
-		] },
-		{ subject: 'movable_furniture_optional', approaches: [
-			{ label: 'furniture_optional_curtain', features: [] },
-			{ label: 'furniture_optional_window_treatment', features: [] },
-			{ label: 'furniture_optional_kitchen_table', features: [] },
-			{ label: 'furniture_optional_kitchen_chair', features: [] },
-			{ label: 'furniture_optional_dining_table', features: [] },
-			{ label: 'furniture_optional_sofa_table', features: [] },
-			{ label: 'furniture_optional_sofa', features: [] },
-			{ label: 'furniture_optional_king_bed', features: [] },
-			{ label: 'furniture_optional_queen_bed', features: [] },
-			{ label: 'furniture_optional_single_bed', features: [] },
-			{ label: 'furniture_optional_king_bed_mattress', features: [] },
-			{ label: 'furniture_optional_single_bed_mattress', features: [] },
-			{ label: 'furniture_optional_king_bed_top_mattress', features: [] },
-			{ label: 'furniture_optional_queen_bed_top_mattress', features: [] },
-			{ label: 'furniture_optional_single_bed_top_mattress', features: [] },
-			{ label: 'furniture_optional_refrigerator', features: [] },
-			{ label: 'furniture_optional_washing_machine', features: [] },
-			{ label: 'furniture_optional_dish_washing_machine', features: [] },
-			{ label: 'furniture_optional_stove', features: [] },
-			{ label: 'furniture_optional_wine_store', features: [] },
-			{ label: 'furniture_optional_decorative_lightings', features: [] },
-			{ label: 'furniture_optional_recycle_bin', features: [] },
-			{ label: 'furniture_optional_persian_carpet', features: [] },
-			{ label: 'furniture_optional_standing_hanger', features: [] }
-		] },
-		{ subject: 'landscape_equipment', approaches: [
-			{ label: 'landscaping_site_pavement', features: [] },
-			{ label: 'landscaping_planting_and_improving_current_greenery_condition', features: [] },
-			{ label: 'landscaping_playground_for_kids', features: [] },
-			{ label: 'landscaping_waste_management_by_use_of_solid_waste_storage', features: [] },
-			{ label: 'landscaping_parking_components', features: [] },
-			{ label: 'landscaping_electrical_equipment', features: [] }
 		] }
 	];
 
 	var subjects = Object.create(null);
-	var approaches = Object.create(null);
 	var features = Object.create(null);
 
 	function humanise(key) {
@@ -378,7 +251,6 @@ NovaDM.Aspects = (function () {
 				features[feature.label] = { subject: subject, approach: approach, feature: feature };
 			});
 			subject.approaches.push(approach);
-			approaches[approach.label] = { subject: subject, approach: approach };
 		});
 		subjects[subject.key] = subject;
 	});
@@ -400,8 +272,6 @@ NovaDM.Aspects = (function () {
 		return null;
 	}
 
-	function findApproach(label) { return approaches[label] || null; }
-
 	function findFeature(label) { return features[label] || null; }
 
 	return {
@@ -409,7 +279,6 @@ NovaDM.Aspects = (function () {
 		subjectsFor: subjectsFor,
 		typeLabel: typeLabel,
 		findApproachType: findApproachType,
-		findApproach: findApproach,
 		findFeature: findFeature
 	};
 })();
