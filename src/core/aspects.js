@@ -2,7 +2,7 @@ window.NovaDM = window.NovaDM || {};
 
 /**
  * Predefined approaches and features for the editor panel's Approach and Feature menus: the six approach
- * types, and per subject the labels of the features of the full NovaDM tree (examples/full-tree.json),
+ * types, and per subject the labels of the features of the full NovaDM tree (examples/full-tree.renata),
  * grouped by the full tree's Approach nodes, without its placeholder features (`= none`).
  */
 NovaDM.Aspects = (function () {

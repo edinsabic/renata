@@ -133,7 +133,7 @@ NovaDM.Render = (function (Model, Util) {
 				'Drag an AND or XOR node from the editor panel onto this area to create the root node.',
 				'<div class="root-drop-zone" data-root-drop="true"' +
 				' title="Drop an AND or XOR node here to create the root node">Drop here</div>') +
-			startTileHtml('2. Start from a file', 'Open the example tree, or a .json file you saved before.',
+			startTileHtml('2. Start from a file', 'Open the example tree, or a .renata file you saved before.',
 				'<div class="empty-start-actions">' + startButtonHtml('load-example-btn', 'Load example tree') +
 				startButtonHtml('import-file-btn', 'Import file') + '</div>') +
 			startTileHtml('3. Generate a tree',

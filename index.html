@@ -897,8 +897,8 @@
 							empty tree. It becomes the <strong>root node</strong>, the node at the top. A full
 							tree has an AND root node; an XOR root node lets you explore one part on its own.</li>
 						<li><strong>Start from a file.</strong> <strong>Load example tree</strong> opens the example
-							again. <strong>Import file</strong> opens a <code>.json</code> file: one you saved,
-							or one from the <code>examples</code> folder (<a href="#tutorial-files">Files</a>).</li>
+							again. <strong>Import file</strong> opens a <code>.renata</code> file: one you saved,
+							or one of the example files (<a href="#tutorial-files">Files</a>).</li>
 						<li><strong>Generate a tree.</strong> Pick subjects from a checklist and get one Subject
 							node for each in one go.</li>
 					</ol>
@@ -1153,7 +1153,7 @@
 						<span class="tutorial-where">Both tabs</span>
 					</div>
 					<p>
-						<strong>Export file</strong> saves the whole document as a <code>.json</code> file: every
+						<strong>Export file</strong> saves the whole document as a <code>.renata</code> file: every
 						version with its tree, profiles and numbers. <strong>Import file</strong> opens such a
 						file and replaces what is on screen. Both buttons are on both tabs and do the same: one
 						file holds the work of both tabs. If the version on
@@ -1162,8 +1162,8 @@
 						new version first.
 					</p>
 					<p>
-						A <code>.json</code> file is plain text, so you can open it in a text editor such as
-						Notepad, change it and import it again. The editor checks the file and tells you what is
+						A <code>.renata</code> file is plain text (JSON), so you can open it in a text editor such
+						as Notepad, change it and import it again. The editor checks the file and tells you what is
 						wrong if it can't open it. Keep a copy before editing by hand. Files from older versions
 						of the editor still open.
 					</p>
@@ -1172,14 +1172,24 @@
 						come from, for example a company or a research project. It is empty in a new file; fill it
 						in by hand, and it shows under the tree.
 					</p>
-					<p>The <code>examples</code> folder next to <code>index.html</code> holds:</p>
+					<p>
+						RENATA comes with these example files. Open one with <strong>Import file</strong>; click a
+						name to get the file, or find it in the <code>examples</code> folder if you downloaded
+						RENATA:
+					</p>
 					<ul>
-						<li><code>sample-tree.json</code>: the example the editor opens with;</li>
-						<li><code>sample-tree-with-u-value.json</code>: the same, with a U-value as a third KPI
-							(<a href="#tutorial-formulas">Formulas</a>);</li>
-						<li><code>k45-case.json</code> and <code>k45-full-case.json</code>: a real case, K45, in
-							one version and in all its versions;</li>
-						<li><code>full-tree.json</code>: a full NovaDM tree.</li>
+						<li><a href="examples/sample-tree.renata" download
+							target="_blank"><code>sample-tree.renata</code></a>: the example the editor opens
+							with;</li>
+						<li><a href="examples/sample-tree-with-u-value.renata" download
+							target="_blank"><code>sample-tree-with-u-value.renata</code></a>: the same, with a U-value
+							as a third KPI (<a href="#tutorial-formulas">Formulas</a>);</li>
+						<li><a href="examples/k45-case.renata" download target="_blank"><code>k45-case.renata</code></a>
+							and <a href="examples/k45-full-case.renata" download
+							target="_blank"><code>k45-full-case.renata</code></a>: a real case, K45, in one version and
+							in all its versions;</li>
+						<li><a href="examples/full-tree.renata" download
+							target="_blank"><code>full-tree.renata</code></a>: a full NovaDM tree.</li>
 					</ul>
 					<div class="tutorial-try">
 						<h4>Try it</h4>
@@ -1404,8 +1414,9 @@ primary = number | text | name [ "." name ]
 							heat escapes through the building. The lower, the better.
 						</p>
 						<ol>
-							<li>Click <strong>Import file</strong> and open
-								<code>examples/sample-tree-with-u-value.json</code>.</li>
+							<li>Get <code>sample-tree-with-u-value.renata</code> from
+								<a href="#tutorial-files">Files</a>, then click <strong>Import file</strong> and open
+								it.</li>
 							<li>Go to the Calculations tab and leave the boxes as they are. This is the building
 								today, and <code>u_value</code> reads 1.36 W/m&sup2;K.</li>
 							<li>Click <code>wall_u</code> to read its formula in the editor panel. It works out the

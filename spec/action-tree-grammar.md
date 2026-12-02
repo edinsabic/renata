@@ -526,10 +526,14 @@ reference, for looking things up.
   3,840 with a third glazing option, 32 with the "Energy upgrade"
   profile, 256 with "Low budget", 1,280 with the roof never replaced,
   +36,000 DKK of `cost` for roof insulation, and the U-values 1.49, 1.36
-  and 0.29 W/m²K of `sample-tree-with-u-value.json`. Check them when the
+  and 0.29 W/m²K of `sample-tree-with-u-value.renata`. Check them when the
   example, a control's name or the formula language changes.
-- Starting a tree, Files and Formulas point to the local `examples`
-  folder, which a hosted copy won't have; the release has to deal with it.
+- **The example files** are links in Files (`download`,
+  `target="_blank"`), and the Formulas Try it gets its file from there.
+  From a web server, such as the PROBONO dashboard, a click saves the
+  file. From `file://`, Chrome ignores `download` and shows the file's
+  text in a new tab instead (without `target` it would replace RENATA);
+  Files then also names the `examples` folder of the download.
 
 ## Page header
 
@@ -619,7 +623,7 @@ saved in the file and not undone.
   translated to English: 6 categories, 24 subjects.
 - `'novadmPaper'` – the 32 renovation alternatives (Table 2) grouped
   by the 7 subject types (Table 1) of Kamari et al. (2019), *Automation
-  in Construction* 104. Keys follow `examples/full-tree.json`, so most of
+  in Construction* 104. Keys follow `examples/full-tree.renata`, so most of
   its subjects are recognised.
 
 A subject is stored the way the example files store one: `label` is the
@@ -693,7 +697,7 @@ offers only NovaDM's six **approach types** (add, remove, refurbish,
 modify, repair, replace), in `aspects.js`.
 
 `aspects.js` also holds a catalogue of **features** taken from
-`examples/full-tree.json`: per subject (keyed by the Subject node's
+`examples/full-tree.renata`: per subject (keyed by the Subject node's
 value, e.g. `windows`), the labels of its features, grouped by the
 full tree's Approach nodes. Only the labels are taken over, not the
 options, and the full tree's 91 placeholder features (`= none`) are
@@ -727,7 +731,7 @@ follow the tree:
   (group › feature, e.g. Rain gutter › Material). The group of the
   node's own feature is highlighted, and so is the group named by the
   Approach node above when its label is one of the full tree's (e.g.
-  after importing `full-tree.json`). Any other label shows as "Custom
+  after importing `full-tree.renata`). Any other label shows as "Custom
   feature".
 - Picking an approach or feature sets only the node's label: its value
   and options are left as they are, never filled in. Unlike a Subject
@@ -802,7 +806,7 @@ Where the data comes from:
   and `gwp` ("GWP", global warming potential, `total(co2) +
   brick_replacement_co2`, in kg CO₂e). The editor opens with it, and
   "Load example" and "Load example tree" load it again.
-  `examples/sample-tree-with-u-value.json` is the same document with a
+  `examples/sample-tree-with-u-value.renata` is the same document with a
   third KPI, U-value (see "A custom KPI: U-value" below); it is opened
   with Import file.
 - **Starter data** (`Calculations.starterData()`), for Clear tree and for
@@ -846,7 +850,7 @@ size, "unsaved", the undo step and the bottom bar's KPIs) runs later
 (`editSoon`):
 
 - **A tree under 150 nodes** (`LARGE_TREE_NODES`), such as every example
-  but `full-tree.json`: just after the browser has shown the letter (the
+  but `full-tree.renata`: just after the browser has shown the letter (the
   next animation frame, then a zero-delay timer), so the tree follows
   every keystroke.
 - **A larger tree**: once typing pauses for 300 ms (`TYPING_PAUSE_MS`).
@@ -1093,7 +1097,7 @@ the Action tree tab (`Render.renderTree()` calls
 New documents have only Cost and GWP. Any other KPI is a calculated
 value with **KPI** ticked: the report, its CSV and PDF, and the Action
 tree tab's bottom bar then show it like Cost and GWP, with no code.
-`examples/sample-tree-with-u-value.json` (opened with Import file) is
+`examples/sample-tree-with-u-value.renata` (opened with Import file) is
 the default example with a third KPI, the building's U-value, built
 this way from the formula language as it is.
 
@@ -1179,7 +1183,7 @@ doors be included through U_w, and with what areas? Can thermal bridges
 be ignored for now?
 
 **As a worked example** (for the thesis and Help), after
-importing `sample-tree-with-u-value.json`:
+importing `sample-tree-with-u-value.renata`:
 
 1. Calculations tab, every picker on `keep_current` / `keep_double`:
    `wall_u` shows 1 / (0.13 + 0.5 + 0.04) = 1.49, `roof_u` 0.88,
@@ -1365,7 +1369,7 @@ long the last draw and evaluation of the sample took:
   the same as a calculation in one go and matches the KPI card.
 
 Measured: the example with 30 scenarios takes under 1 ms, with 3,000
-about 20 ms; `full-tree.json` with made-up numbers on every option and
+about 20 ms; `full-tree.renata` with made-up numbers on every option and
 3,000 scenarios about 400 ms of work (drawing about 150 ms, 318 choices
 per scenario; evaluating about 165 ms), which in slices shows up about
 half a second after the last change.
@@ -1465,8 +1469,8 @@ saved through `TreeIO.download`:
   table shows scenarios 1–100 of 2,560, the page on screen. The options
   of 6 more boxes don't fit the page. Export table as CSV has every
   scenario and column." Nothing is left out, no note.
-- **The document's name** is the imported file's name without `.json`
-  (`Model.getDocumentName()`, set by `TreeIO.newDocument`); the example,
+- **The document's name** is the imported file's name without
+  `.renata` or `.json` (`Model.getDocumentName()`, set by `TreeIO.newDocument`); the example,
   Clear tree and a new document have none, and the header then starts at
   "Version: …". It isn't saved in the file; undo and redo keep it, so
   undoing an import also brings the earlier name back.
@@ -1480,11 +1484,20 @@ saved through `TreeIO.download`:
   any other way (Ctrl+P) is as before, apart from the A4 landscape page.
   `afterprint` undoes it all.
 - **Size**: the example's full listing prints on 5 pages, a sample of 30
-  on 2, and `full-tree.json` with 3,000 scenarios on 5 (6 of its 139
+  on 2, and `full-tree.renata` with 3,000 scenarios on 5 (6 of its 139
   columns fit). The histograms stay vector graphics, so they stay sharp
   in the PDF and in a LaTeX document (`\includegraphics`).
 
-## File format (`.json`, format id `novadm-action-tree`)
+## File format (`.renata`, format id `novadm-action-tree`)
+
+A file is JSON text with the extension `.renata` (`extension`), so
+RENATA's files are easy to find among other JSON files, for example in
+the PROBONO data lake. Until 1.5.0 the editor saved `.json` files; they
+hold the same text, and Import file still opens them
+(`olderExtensions`). The type given to the browser (`mimeType`) is
+`application/octet-stream`, not `application/json`: browsers without
+the Save picker (Firefox, Safari) download the file instead, and may
+add `.json` to a `.renata` name whose type says JSON.
 
 `parser.js`'s `TREE_FILE_FORMAT` is the only place that knows how a
 document looks on disk. The rest of the editor works with "specs" (a
@@ -1614,24 +1627,25 @@ importing.
 | – | A bare array of nodes (no wrapper object). | As version 2. |
 
 Export file suggests the document's name (the imported file's, e.g.
-`k45-case.json`), or `defaultName` (`renata-action-tree.json`) when
+`k45-case.renata`), or `defaultName` (`renata-action-tree.renata`) when
 it has none (the example, Clear tree, a new document).
 
-To switch to a different file type: edit `extension` / `mimeType` /
-`defaultName` on `TREE_FILE_FORMAT`, and rewrite `serialize()` /
+To switch to a different file type: edit `extension` / `olderExtensions` /
+`mimeType` / `defaultName` on `TREE_FILE_FORMAT`, and rewrite `serialize()` /
 `parse()`. `parse()` must throw an `Error` with a readable message if
 the text isn't a RENATA action tree file. (If the new format is binary, the
 `reader.readAsText` / `new Blob` calls in `tree-io.js`'s import/export
-handlers need to change too.)
+handlers need to change too.) The start tile (`render.js`) and Help
+name the extension in their text.
 
 ## Example trees
 
-All `.json` examples are format version 6, made with the editor's own
-import and export (never by hand). `sample-tree.json` and
-`sample-tree-with-u-value.json` hold the example's made-up numbers in
+All examples are format version 6, made with the editor's own
+import and export (never by hand). `sample-tree.renata` and
+`sample-tree-with-u-value.renata` hold the example's made-up numbers in
 every version; the others have the starter data in every version.
 
-- `examples/sample-tree.json` is the default example, the
+- `examples/sample-tree.renata` is the default example, the
   "windows / outer_doors / facade / roof / ground_floor" tree, made to
   show every part of the editor at first sight:
   - two versions: **Initial version**, the tree without the windows
@@ -1660,23 +1674,23 @@ every version; the others have the starter data in every version.
   doesn't validate, the editor opens an empty tree, and Load example tree
   says why ("Could not load the example tree (sample-tree.js): …", with
   the import's message). To change the example, edit
-  `sample-tree.json` in the editor, export it, and paste the file into
+  `sample-tree.renata` in the editor, export it, and paste the file into
   `sample-tree.js`. As the example isn't empty, Load example tree and
   Clear tree ask before replacing it, as they always have.
-- `examples/sample-tree-with-u-value.json` is `sample-tree.json` with a
+- `examples/sample-tree-with-u-value.renata` is `sample-tree.renata` with a
   third KPI, U-value, in both versions: per-element R values, areas,
   existing constructions and formulas (see "A custom KPI: U-value").
   It shows how to add a KPI of your own, and is opened with Import file
   only: it is not loaded on open and has no `.js` copy.
-- `examples/k45-case.json` is the K45 case: nine Subjects (roof,
+- `examples/k45-case.renata` is the K45 case: nine Subjects (roof,
   skylight, roof_cladding, window_frame, brick_facade, ground_floor,
   original_floor, stripped_terrain, layout) with XOR Features, one
-  version, scenario space size 417,792. It and `k45-full-case.json` (all
+  version, scenario space size 417,792. It and `k45-full-case.renata` (all
   K45 versions) carry a `source` line: "This renovation design concept
   was developed by COWI as part of the Horizon 2020 research project
   PROBONO (No. 101037075) funded by the European Union."
-- `examples/k45-full-case.json` holds all nine K45 versions, with `k45g`
+- `examples/k45-full-case.renata` holds all nine K45 versions, with `k45g`
   on screen.
-- `examples/full-tree.json` is a full NovaDM tree in one version: 28
+- `examples/full-tree.renata` is a full NovaDM tree in one version: 28
   Subjects, 142 Approaches and 163 Features, a scenario space of about
   4.6 × 10^30.

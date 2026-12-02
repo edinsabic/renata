@@ -186,12 +186,15 @@ NovaDM.TreeIO = (function (Model, History, Render, EditorForm, TreeGenerator, Po
 
 	/* ---------- Import ---------- */
 
-	importInput.accept = FORMAT.extension;
+	var IMPORT_EXTENSIONS = [FORMAT.extension].concat(FORMAT.olderExtensions);
+
+	importInput.accept = IMPORT_EXTENSIONS.join(',');
 
 	function nameOf(fileName) {
-		var extension = FORMAT.extension;
-		var hasExtension = fileName.toLowerCase().slice(-extension.length) === extension;
-		return hasExtension ? fileName.slice(0, -extension.length) : fileName;
+		var extension = IMPORT_EXTENSIONS.filter(function (ext) {
+			return fileName.toLowerCase().slice(-ext.length) === ext;
+		})[0];
+		return extension ? fileName.slice(0, -extension.length) : fileName;
 	}
 
 	function importDocument(fileName, text) {
